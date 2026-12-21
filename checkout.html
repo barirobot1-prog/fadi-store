@@ -1,0 +1,22 @@
+```html
+<!DOCTYPE html>
+<html>
+<body>
+<div id="checkout-container">
+    <h2>تأكيد استلام الدفعات - المحفظة التنفيذية</h2>
+    <p>العنوان: <code>0x3cCA54DCc7A808e5d2218ba71ec07B46d95824EA</code></p>
+    <button onclick="generatePaymentLink()">توليد رابط دفع Web3 فوري</button>
+</div>
+
+<script>
+function generatePaymentLink() {
+    const amount = "100"; // القيمة الافتراضية للخدمة
+    const address = "0x3cCA54DCc7A808e5d2218ba71ec07B46d95824EA";
+    const uri = `ethereum:${address}/transfer?uint256=${amount}000000`;
+    window.location.href = uri; // تفعيل المحفظة للمستخدم فوراً
+    console.log("Payment URI Generated for:", address);
+}
+</script>
+</body>
+</html>
+```
