@@ -1,0 +1,19 @@
+```html
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Command Center: AI-Automated Recon</h1>
+  <div id="status">الوكيل يعمل...</div>
+  <script>
+    // ربط محرك الأتمتة السحابي
+    async function runReconCycle() {
+      const response = await fetch('/api/run-ai-scan');
+      const data = await response.json();
+      document.getElementById('status').innerText = "تم التحليل: " + data.result;
+    }
+    // تفعيل حلقة التكرار المستمرة 24/7
+    setInterval(runReconCycle, 60000); 
+  </script>
+</body>
+</html>
+```
