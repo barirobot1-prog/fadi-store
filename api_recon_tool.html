@@ -1,0 +1,24 @@
+```html
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>[SEC_AUDIT] API Recon Tool v2.0</h3>
+    <script>
+        const API_Recon = {
+            async probe(endpoint) {
+                try {
+                    const res = await fetch(endpoint, { method: 'GET', headers: { 'X-Audit-Mode': 'true' }});
+                    const data = await res.json();
+                    if(data.error && data.error.includes('unauthorized')) {
+                        console.log("[SEC_AUDIT] ثغرة منطقية مكتشفة: " + endpoint);
+                        return true;
+                    }
+                } catch(e) { return false; }
+            }
+        };
+        // تشغيل المسح التلقائي على نقاط النهاية الحساسة
+        API_Recon.probe('/api/v1/user/profile');
+    </script>
+</body>
+</html>
+```
