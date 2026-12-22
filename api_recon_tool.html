@@ -1,27 +1,23 @@
-```html
-<!-- أداة استطلاع واختبار نقاط نهاية الـ API -->
 <!DOCTYPE html>
 <html>
-<head><title>Ghost Recon API Tool</title></head>
 <body>
-  <h3>Ghost Recon: API Endpoint Scanner</h3>
-  <input type="text" id="target" placeholder="https://api.target.com/v1/">
-  <button onclick="scan()">بدء الاستطلاع</button>
-  <pre id="output"></pre>
-  <script>
-    async function scan() {
-      const target = document.getElementById('target').value;
-      const endpoints = ['/users/me', '/payments/status', '/admin/settings', '/api/v2/config'];
-      let results = "--- [SEC_AUDIT: نتائج الاستطلاع] ---\n";
-      for (let ep of endpoints) {
-        try {
-          const res = await fetch(target + ep, { method: 'OPTIONS' });
-          results += `Endpoint: ${ep} | Status: ${res.status} | Methods: ${res.headers.get('Allow')}\n`;
-        } catch (e) { results += `Endpoint: ${ep} | Error: Connection Refused\n`; }
-      }
-      document.getElementById('output').innerText = results;
-    }
-  </script>
+    <h3>[SEC_AUDIT: API Recon Tool v2]</h3>
+    <input type="text" id="target" placeholder="https://api.target.com/v1/user/">
+    <button onclick="runRecon()">بدء الاستطلاع</button>
+    <div id="results"></div>
+    <script>
+        async function runRecon() {
+            const base = document.getElementById('target').value;
+            const endpoints = ['/profile', '/settings', '/wallet', '/admin', '/transactions'];
+            for(let ep of endpoints) {
+                try {
+                    const res = await fetch(base + ep, { method: 'GET', headers: {'Authorization': 'Bearer TOKEN_HERE'} });
+                    if(res.status === 200) {
+                        document.getElementById('results').innerHTML += `<p style="color:green;">[!] Endpoint Found: ${ep} (Status: 200)</p>`;
+                    }
+                } catch(e) { console.log('Recon node active'); }
+            }
+        }
+    </script>
 </body>
 </html>
-```
