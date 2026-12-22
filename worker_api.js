@@ -1,18 +1,41 @@
 ```javascript
-// تحديث محرك التوزيع والتمويه v6 - عمر
-const Obfuscator = {
-    rotatePayload: (data) => {
-        return btoa(JSON.stringify(data) + Math.random());
-    },
-    routeTraffic: (request) => {
-        const endpoints = ['/v1/viral', '/v2/checkout', '/v3/vault'];
-        return endpoints[Math.floor(Math.random() * endpoints.length)];
-    }
-};
-
+/**
+ * Worker API - Cloud Sentinel 24/7
+ * المهام: التحقق من Webhooks، إدارة التدفقات، وتأمين الاتصال.
+ */
 addEventListener('fetch', event => {
-    const path = Obfuscator.routeTraffic(event.request);
-    console.log(`توجيه الزائر عبر مسار التمويه: ${path}`);
-    event.respondWith(handleRequest(event.request));
+  event.respondWith(handleRequest(event.request));
 });
+
+async function handleRequest(request) {
+  if (request.method !== 'POST') return new Response("Method Not Allowed", { status: 405 });
+
+  try {
+    const payload = await request.json();
+    const signature = request.headers.get('x-signature');
+
+    // التحقق من التوقيع الأمني (HMAC-SHA256)
+    if (!await verifySignature(payload, signature)) {
+      return new Response("Unauthorized: Invalid Signature", { status: 401 });
+    }
+
+    // معالجة البيانات وتحديث سجل الخزينة
+    console.log("Transaction Verified: ", payload.txId);
+    return new Response(JSON.stringify({ status: "success", message: "Transaction Processed" }), {
+      headers: { 'Content-Type': 'application/json' }
+    });
+  } catch (err) {
+    return new Response("Internal Server Error", { status: 500 });
+  }
+}
+
+async function verifySignature(payload, signature) {
+  // بروتوكول التحقق الأمني السحابي
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode("SECRET_KEY"), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  return await crypto.subtle.verify("HMAC", key, hexToUint8Array(signature), new TextEncoder().encode(JSON.stringify(payload)));
+}
+
+function hexToUint8Array(hex) {
+  return new Uint8Array(hex.match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
+}
 ```
