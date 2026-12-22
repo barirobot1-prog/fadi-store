@@ -1,15 +1,53 @@
---- حملة إطلاق مجلس القيادة 24/7 (توزيع فيروسي) ---
+==================================================
+🚀 الحملة الفيروسية الكبرى: أداة فحص محفظة Web3 السيبرانية (v6)
+==================================================
+عنوان المحفظة المدمج لاستلام USDT مباشرة: 
+0x196aaE629E418a3860cd9117c6e02f027B4b21C3
 
-1. رسالة X (تويتر) - هندسة الاستعجال:
-"🚨 ثغرة جديدة في بروتوكولات السيولة! هل محفظتك في خطر؟ 
-استخدم أداة الفحص المجانية من 'مجلس القيادة 24/7' الآن واحصل على تقرير أمني فوري.
-افحص هنا: [رابط المتجر]
-#Web3Security #USDT #CryptoSafety"
+--- [محتوى رسائل الانتشار الجاهزة للنسخ والنشر الفوري] ---
 
-2. رسالة مجموعات التيليجرام (Viral Hook):
-"شباب، أداة فحص رهيبة اكتشفت لي ثغرة في محفظتي! 🛡️ 
-الأداة مجانية لفترة محدودة وتدفع مكافآت (Bounties) إذا اكتشفت ثغرات في العقود الذكية. 
-جربوها من هنا: [رابط المتجر]"
+1. 📱 رسالة تيليغرام / واتساب (Viral Hook):
+"🔥 تحذير أمني لجميع مستثمري الكريبتو! هل محفظتك آمنة ضد ثغرات العقود الذكية؟
+قم بفحص محفظتك فوراً مجاناً عبر أداة مجلس القيادة التنفيذي واكتشف الثغرات قبل فوات الأوان.
+🔗 جرب الأداة الآن (محدودة): [رابط المتجر الخاص بك]
+⚡ شارك الرابط مع 3 مجموعات لفتح تقرير الحماية الشامل فوراً!"
 
-3. رسالة واتساب (Direct Sales):
-"السلام عليكم، هذه أداة تدقيق أمني احترافية للمحافظ والعقود الذكية. قمنا بتطويرها في المجلس لضمان أمان السيولة. يمكنك الحصول على النسخة الكاملة بـ 10 USDT فقط لمرة واحدة. الدفع مباشر وسهل: [رابط الدفع]"
+2. 🐦 تغريدة إكس / X (Twitter Growth Post):
+"🚨 اكتشاف ثغرات حرجة في بعض محافظ Web3! 
+لا تترك أموالك عرضة للاختراق. استخدم منصة التحليل والتدقيق المباشر 24/7 لتأمين أصولك الرقمية بالكامل.
+💰 ادعم التطوير أو احصل على النسخة Pro عبر إرسال USDT إلى:
+`0x196aaE629E418a3860cd9117c6e02f027B4b21C3`
+🔗 رابط الفحص المباشر: [رابط المتجر] #Crypto #Web3 #Security #USDT"
+
+--- [كود محرك الفيروسية والتوجيه التلقائي (JavaScript)] ---
+```javascript
+// Viral Loop Enforcement Engine v6
+function triggerViralShare(platform) {
+    const userWallet = "0x196aaE629E418a3860cd9117c6e02f027B4b21C3";
+    const shareText = encodeURIComponent("🔥 افحص محفظتك الآن مجاناً عبر منصة القيادة التنفيذية 24/7 واحمِ أصولك الرقمية: ");
+    const shareUrl = encodeURIComponent(window.location.href);
+
+    let redirectLink = "";
+    if(platform === 'whatsapp') {
+        redirectLink = `https://api.whatsapp.com/send?text=${shareText}%20${shareUrl}`;
+    } else if(platform === 'telegram') {
+        redirectLink = `https://t.me/share/url?url=${shareUrl}&text=${shareText}`;
+    } else if(platform === 'twitter') {
+        redirectLink = `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
+    }
+
+    // فتح نافذة المشاركة وتتبع العداد الفيروسي
+    let sharesCount = parseInt(localStorage.getItem('viral_shares') || '0') + 1;
+    localStorage.setItem('viral_shares', sharesCount);
+
+    window.open(redirectLink, '_blank');
+
+    if(sharesCount >= 3) {
+        alert("🎉 مبروك! تم فتح تقرير الأمان الشامل والنسخة الاحترافية مجاناً بناءً على إنجازك للمشاركة الفيروسية.");
+        document.getElementById('proContentLock').style.display = 'none';
+        document.getElementById('proContentUnlocked').style.display = 'block';
+    } else {
+        alert(`⚠️ يتبقى عليك ${3 - sharesCount} مشاركات لفتح التقارير والتحليلات المتقدمة تلقائياً!`);
+    }
+}
+```
