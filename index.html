@@ -1,117 +1,46 @@
+:
+
+[FILE: index.html]
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مجلس القيادة التنفيذي 24/7 | المنصة العالمية الموحدة</title>
+    <title>مجلس القيادة التنفيذي - Omega 24/7 Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#090d16',
-                        cardBg: '#131b2e',
-                        accentGold: '#f59e0b',
-                        neonCyan: '#06b6d4',
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="auto_toolkit.js"></script>
 </head>
-<body class="bg-darkBg text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-accentGold selection:text-black">
-
-    <!-- Header / Navbar -->
-    <header class="border-b border-slate-800 bg-darkBg/80 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
-                    <i class="fa-solid fa-crown text-black text-2xl"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl font-black tracking-wider bg-gradient-to-r from-amber-400 to-cyan-400 bg-clip-text text-transparent">مجلس القيادة 24/7</h1>
-                    <span class="text-xs text-slate-400 font-mono">القائد الأعلى: فادي | الإصدار العالمي 10.0</span>
-                </div>
-            </div>
-            <div class="hidden md:flex items-center space-x-6 space-x-reverse">
-                <a href="#features" class="text-slate-300 hover:text-amber-400 transition">المميزات</a>
-                <a href="app.html" class="text-slate-300 hover:text-amber-400 transition">منصة التشغيل</a>
-                <a href="checkout.html" class="text-slate-300 hover:text-amber-400 transition">الخزينة والصفقات</a>
-                <a href="terms.html" class="text-slate-300 hover:text-amber-400 transition">الامتثال القانوني</a>
-            </div>
-            <div>
-                <a href="app.html" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
-                    <i class="fa-solid fa-rocket"></i> ابدأ التشغيل الآن
-                </a>
-            </div>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-emerald-400">Omega 24/7 Pro Engine</h1>
+            <span class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs rounded-full">محمي بواسطة درع النخبة</span>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
-        <div class="absolute inset-0 -z-10 flex items-center justify-center opacity-20 blur-3xl">
-            <div class="w-[500px] h-[500px] bg-gradient-to-r from-amber-500 to-cyan-500 rounded-full"></div>
+    <main class="max-w-4xl mx-auto p-6 text-center my-auto">
+        <h2 id="hero-title" class="text-4xl font-extrabold mb-4">منصة الأتمتة الذكية والآمنة</h2>
+        <p id="hero-desc" class="text-slate-400 mb-8 max-w-xl mx-auto">منتج رقمي متكامل مدعوم بأدوات الحماية والتشفير ضد XSS و BOLA، جاهز للتشغيل والبيع الفوري.</p>
+        
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl max-w-md mx-auto mb-8 shadow-xl">
+            <h3 class="text-lg font-semibold mb-2">محفظة الاستقبال المعتمدة (USDT)</h3>
+            <p id="wallet-display" class="text-xs font-mono bg-slate-950 p-3 rounded border border-slate-800 text-emerald-300 break-all select-all">0xE96f327FA489f9358010DbFAb394dD6E4471E4d3</p>
         </div>
 
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700 text-amber-400 text-sm font-mono mb-8 shadow-inner">
-            <span class="animate-pulse w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            الذكاء الاصطناعي السيبراني يعمل 24/7 بلا توقف
-        </div>
+        <a href="checkout.html" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-8 py-3 rounded-lg transition shadow-lg shadow-emerald-500/20">شراء النسخة الاحترافية الآن</a>
+    </main>
 
-        <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight mb-8">
-            بوابة الأعمال السيبرانية والذكاء المالي <span class="bg-gradient-to-r from-amber-400 to-cyan-400 bg-clip-text text-transparent">تحت إمرة القائد فادي</span>
-        </h2>
-
-        <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-12">
-            منظومة أتمتة متكاملة ومستقلة سحابياً (Cloud-Native) لإدارة الصفقات الحية، فحص الثغرات الأمنية، وتحصيل المدفوعات الفورية بالـ USDT عبر محفظة القائد الرسمية.
-        </p>
-
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <a href="app.html" class="bg-amber-500 hover:bg-amber-400 text-black font-extrabold px-8 py-4 rounded-xl text-lg shadow-xl shadow-amber-500/20 transition flex items-center justify-center gap-3">
-                <i class="fa-solid fa-bolt"></i> الدخول إلى لوحة العمليات
-            </a>
-            <a href="checkout.html" class="bg-cardBg hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold px-8 py-4 rounded-xl text-lg transition flex items-center justify-center gap-3">
-                <i class="fa-solid fa-wallet"></i> إيداع وتفعيل الخزينة (USDT)
-            </a>
-        </div>
-
-        <!-- Live Stats Ticker -->
-        <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-            <div class="bg-cardBg/60 backdrop-blur border border-slate-800 p-6 rounded-2xl text-right">
-                <div class="text-slate-400 text-sm mb-1">الخزينة السيادية</div>
-                <div class="text-2xl font-black text-amber-400 font-mono">نشطة 24/7</div>
-            </div>
-            <div class="bg-cardBg/60 backdrop-blur border border-slate-800 p-6 rounded-2xl text-right">
-                <div class="text-slate-400 text-sm mb-1">محفظة الاستلام</div>
-                <div class="text-xs font-mono text-cyan-400 truncate">0x196a...21C3</div>
-            </div>
-            <div class="bg-cardBg/60 backdrop-blur border border-slate-800 p-6 rounded-2xl text-right">
-                <div class="text-slate-400 text-sm mb-1">حالة السحابة</div>
-                <div class="text-2xl font-black text-emerald-400 font-mono">متصل ✓</div>
-            </div>
-            <div class="bg-cardBg/60 backdrop-blur border border-slate-800 p-6 rounded-2xl text-right">
-                <div class="text-slate-400 text-sm mb-1">فريق الوكلاء</div>
-                <div class="text-2xl font-black text-purple-400 font-mono">14 وكيل فاعل</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-darkBg py-8 text-center text-sm text-slate-500">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>جميع الحقوق محفوظة © مجلس القيادة التنفيذي 24/7 — بإشراف القائد فادي.</div>
-            <div class="flex gap-6">
-                <a href="terms.html" class="hover:text-slate-300">الشروط والأحكام</a>
-                <a href="privacy.html" class="hover:text-slate-300">سياسة الخصوصية</a>
-            </div>
-        </div>
+    <footer class="border-t border-slate-800 text-center py-4 text-xs text-slate-500">
+        جميع الحقوق محفوظة © مجلس القيادة التنفيذي 24/7
     </footer>
 
-    <script [DEPLOY: index.html]>
-        console.log("مدعوم بواسطة كريم - تم نشر واجهة index.html العالمية بنجاح.");
+    <script>
+        // استخدام تعقيم المدخلات المطور بواسطة نبراس ومِداد
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.Toolkit && typeof Toolkit.escapeHtml === 'function') {
+                document.getElementById('hero-title').textContent = Toolkit.escapeHtml('منصة الأتمتة الذكية والآمنة');
+            }
+        });
     </script>
 </body>
 </html>
