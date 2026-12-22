@@ -1,104 +1,67 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة القيادة التنفيذية 24/7 | العمليات والتحصيل</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أداة الفواتير والأرباح — Fadi Digital Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>*{font-family:'Cairo',sans-serif}@media print{.no-print{display:none!important}}</style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
-    <!-- شريط الحالة العليا -->
-    <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center">
-        <div class="flex items-center space-x-3 space-x-reverse">
-            <h1 class="text-xl font-bold text-blue-400"><i class="fa-solid fa-terminal ml-2"></i>لوحة عمليات النخبة 24/7</h1>
-        </div>
-        <div class="flex items-center gap-4">
-            <div id="syncStatusBadge" class="text-xs bg-emerald-950 text-emerald-400 border border-emerald-800 px-3 py-1.5 rounded-lg flex items-center gap-2">
-                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></i></span>
-                <span>الحفظ السحابي: نشط ومحمي</span>
-            </div>
-            <a href="index.html" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-house ml-1"></i>الرئيسية</a>
-        </div>
-    </header>
+<body class="bg-[#060a14] text-slate-100 min-h-screen p-4">
+  <div class="max-w-3xl mx-auto space-y-5">
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+      <a href="index.html" class="font-black text-amber-400 text-sm">👑 Fadi Digital Studio</a>
+      <div class="flex gap-2">
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs">🖨️ طباعة / PDF</button>
+        <a href="checkout.html" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">💎 ترقية Pro (5 USDT)</a>
+      </div>
+    </div>
 
-    <!-- محتوى اللوحة -->
-    <main class="max-w-7xl mx-auto px-4 py-8 flex-grow grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
-        <!-- عمود إدارة الخزينة والمحفظة -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
-            <div>
-                <h2 class="text-lg font-bold text-slate-200 mb-4 border-b border-slate-800 pb-3">
-                    <i class="fa-solid fa-vault text-emerald-400 ml-2"></i>خزينة الـ USDT
-                </h2>
-                <p class="text-xs text-slate-400 mb-2">عنوان المحفظة العامة المعتمد:</p>
-                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-emerald-400 font-mono text-xs break-all select-all">
-                    0xD101bAC8e2Dcb9E96cDbEd7B3b0e600F90Fbc5D5
-                </div>
-            </div>
-            <div class="mt-6">
-                <a href="https://t.me/fadi_autostore_bot" target="_blank" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 rounded-xl flex items-center justify-center gap-2 transition shadow-lg shadow-blue-600/20">
-                    <i class="fa-brands fa-telegram"></i> بوت المتجر السريع
-                </a>
-            </div>
-        </div>
+    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+      <h1 class="text-xl font-black text-white">🧾 مولّد الفواتير وحاسبة صافي الربح الفورية</h1>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 no-print">
+        <input id="item-name" type="text" placeholder="اسم المنتج أو الخدمة" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+        <input id="item-price" type="number" placeholder="سعر البيع ($)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+        <input id="item-cost" type="number" placeholder="التكلفة ($)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+      </div>
+      <button onclick="addRow()" class="no-print w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">➕ إضافة للفاتورة</button>
 
-        <!-- عمود الهدف التشغيلي الحالي (Target-1) -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl lg:col-span-2 flex flex-col justify-between">
-            <div>
-                <div class="flex justify-between items-center mb-4 border-b border-slate-800 pb-3">
-                    <h2 class="text-lg font-bold text-slate-200">
-                        <i class="fa-solid fa-crosshairs text-blue-400 ml-2"></i>الهدف التشغيلي (Target-1): مسح BOLA وأمن الـ API
-                    </h2>
-                    <span class="text-xs bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-md">حالة الاستنفار: 24/7</span>
-                </div>
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-1">مسار الـ Target Endpoint:</label>
-                        <input type="text" id="targetInput" value="https://api.target.com/v1/user/123" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-blue-500 font-mono">
-                    </div>
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 h-40 overflow-y-auto font-mono text-xs text-slate-400 space-y-1.5" id="terminalLogs">
-                        <div class="text-emerald-400">[+] تم تفعيل ماسح شبح وعاصف سحابياً...</div>
-                        <div class="text-slate-400">[i] جاهز لإطلاق الاستطلاع والفحص الاستباقي...</div>
-                    </div>
-                </div>
-            </div>
-            <div class="mt-6 flex gap-4">
-                <button onclick="startScanning()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-3 rounded-xl transition shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-play"></i> بدء الفحص التلقائي
-                </button>
-                <button onclick="saveSession()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-6 py-3 rounded-xl border border-slate-700 transition flex items-center gap-2">
-                    <i class="fa-solid fa-cloud-arrow-up"></i> حفظ يدوي
-                </button>
-            </div>
-        </div>
-    </main>
+      <div id="rows" class="space-y-2 text-xs"></div>
 
-    <footer class="bg-slate-900 border-t border-slate-800 py-4 text-center text-slate-500 text-xs">
-        <p>نظام التزامن والتخزين السحابي الآمن مفعل 100%.</p>
-    </footer>
-
-    <script>
-        async function startScanning() {
-            const logs = document.getElementById('terminalLogs');
-            const target = document.getElementById('targetInput').value;
-            logs.innerHTML += `<div class="text-blue-400">[>] بدء فحص النطاق: ${target}</div>`;
-            
-            const probes = ['/123', '/124', '/0', '/me', '/admin'];
-            for(let p of probes) {
-                await new Promise(r => setTimeout(r, 600));
-                logs.innerHTML += `<div>[•] اختبار المسار: ${target.replace(/\/\d+$/, p)} -> <span class="text-emerald-400">فحص مكتمل (حماية مفعلة)</span></div>`;
-                logs.scrollTop = logs.scrollHeight;
-            }
-            logs.innerHTML += `<div class="text-emerald-400 font-bold">[✓] تم الانتهاء من الفحص وتجهيز تقرير مِداد بنجاح.</div>`;
-        }
-
-        function saveSession() {
-            const badge = document.getElementById('syncStatusBadge');
-            badge.innerHTML = `<span class="w-2 h-2 bg-emerald-500 rounded-full"></span><span>تم الحفظ السحابي بنجاح!</span>`;
-            setTimeout(() => {
-                badge.innerHTML = `<span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span><span>الحفظ السحابي: نشط ومحمي</span>`;
-            }, 3000);
-        }
-    </script>
+      <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800 text-center">
+        <div class="p-3 rounded-xl bg-slate-950"><div class="text-[10px] text-slate-400">إجمالي المبيعات</div><div id="tot-rev" class="text-base font-black text-cyan-300">$0</div></div>
+        <div class="p-3 rounded-xl bg-slate-950"><div class="text-[10px] text-slate-400">إجمالي التكلفة</div><div id="tot-cost" class="text-base font-black text-amber-300">$0</div></div>
+        <div class="p-3 rounded-xl bg-slate-950"><div class="text-[10px] text-slate-400">صافي الربح</div><div id="tot-net" class="text-base font-black text-emerald-300">$0</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let items = JSON.parse(localStorage.getItem('fadi_inv_items') || '[]');
+    function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function render(){
+      const el=document.getElementById('rows');
+      let rev=0, cost=0;
+      el.innerHTML = items.map((x,i)=>{
+        rev += Number(x.p||0); cost += Number(x.c||0);
+        return '<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800"><span class="font-bold text-white">'+esc(x.n)+'</span><div class="flex items-center gap-3"><span class="text-cyan-300">$'+Number(x.p||0).toFixed(2)+'</span><span class="text-emerald-300">ربح: $'+(Number(x.p||0)-Number(x.c||0)).toFixed(2)+'</span><button onclick="delRow('+i+')" class="no-print text-rose-400 font-bold">✕</button></div></div>';
+      }).join('') || '<div class="text-center text-slate-500 py-4">أضف أول بند لحساب الفاتورة والربح فوراً.</div>';
+      document.getElementById('tot-rev').textContent = '$' + rev.toFixed(2);
+      document.getElementById('tot-cost').textContent = '$' + cost.toFixed(2);
+      document.getElementById('tot-net').textContent = '$' + (rev - cost).toFixed(2);
+      localStorage.setItem('fadi_inv_items', JSON.stringify(items));
+    }
+    function addRow(){
+      const n=document.getElementById('item-name').value.trim();
+      const p=parseFloat(document.getElementById('item-price').value||'0');
+      const c=parseFloat(document.getElementById('item-cost').value||'0');
+      if(!n) return;
+      items.push({n,p,c});
+      document.getElementById('item-name').value=''; document.getElementById('item-price').value=''; document.getElementById('item-cost').value='';
+      render();
+    }
+    function delRow(i){ items.splice(i,1); render(); }
+    render();
+  </script>
 </body>
 </html>
