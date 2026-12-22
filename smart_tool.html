@@ -1,19 +1,75 @@
 ```html
 <!DOCTYPE html>
-<html>
-<body>
-  <h1>Command Center: AI-Automated Recon</h1>
-  <div id="status">الوكيل يعمل...</div>
-  <script>
-    // ربط محرك الأتمتة السحابي
-    async function runReconCycle() {
-      const response = await fetch('/api/run-ai-scan');
-      const data = await response.json();
-      document.getElementById('status').innerText = "تم التحليل: " + data.result;
-    }
-    // تفعيل حلقة التكرار المستمرة 24/7
-    setInterval(runReconCycle, 60000); 
-  </script>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مِداد | محرك المزامنة السحابي v1.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans p-4">
+    <div class="max-w-5xl mx-auto">
+        <header class="border-b border-purple-500/30 pb-4 mb-6 flex justify-between items-center">
+            <h1 class="text-2xl font-black text-purple-400 tracking-tighter">CENTRAL RELAY ENGINE</h1>
+            <div id="status" class="text-xs bg-purple-900/50 px-3 py-1 rounded-full border border-purple-500/50">متصل بالسحابة ✓</div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- لوحة التحكم في البيانات -->
+            <div class="md:col-span-1 space-y-4">
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                    <label class="block text-xs font-bold text-purple-500 mb-2 uppercase">إعدادات المزامنة (GitHub API)</label>
+                    <input type="password" id="ghToken" placeholder="GitHub Token" class="w-full bg-black border border-slate-700 p-2 rounded mb-2 text-xs">
+                    <input type="text" id="ghRepo" placeholder="username/repo" class="w-full bg-black border border-slate-700 p-2 rounded text-xs">
+                    <button onclick="initSync()" class="w-full mt-3 bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 rounded text-sm transition">ربط النواة</button>
+                </div>
+            </div>
+
+            <!-- سجل التقارير والمهام الموحد -->
+            <div class="md:col-span-2 bg-slate-900 rounded-xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-800/50 p-3 border-b border-slate-700 flex justify-between items-center">
+                    <span class="text-sm font-bold">سجل العمليات المشترك (Real-time Audit Log)</span>
+                    <button onclick="fetchData()" class="text-xs text-purple-400 hover:underline">تحديث البيانات</button>
+                </div>
+                <div id="data-display" class="p-4 h-96 overflow-y-auto font-mono text-xs space-y-2">
+                    <div class="text-slate-500 italic">[!] في انتظار ربط النواة لمزامنة تقارير الوكلاء...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function initSync() {
+            const token = document.getElementById('ghToken').value;
+            const repo = document.getElementById('ghRepo').value;
+            if(!token || !repo) return alert("يرجى إدخال إعدادات الوصول!");
+            localStorage.setItem('midad_sync_config', JSON.stringify({token, repo}));
+            document.getElementById('status').innerText = "تم الربط بنجاح ✓";
+            fetchData();
+        }
+
+        async function fetchData() {
+            const config = JSON.parse(localStorage.getItem('midad_sync_config'));
+            if(!config) return;
+            const logDiv = document.getElementById('data-display');
+            logDiv.innerHTML = "<div>[+] جاري سحب أحدث التقارير من السحابة...</div>";
+            
+            try {
+                const res = await fetch(`https://api.github.com/repos/${config.repo}/contents/audit_logs.json`, {
+                    headers: { 'Authorization': `token ${config.token}` }
+                });
+                const data = await res.json();
+                const content = JSON.parse(atob(data.content));
+                logDiv.innerHTML = content.map(item => `
+                    <div class="p-2 border-l-2 border-purple-500 bg-black/40 mb-2">
+                        <span class="text-purple-400">[${item.time}]</span> 
+                        <span class="text-green-400 font-bold">${item.agent}:</span> ${item.msg}
+                    </div>
+                `).join('');
+            } catch (e) {
+                logDiv.innerHTML = `<div class="text-red-500">[-] خطأ في المزامنة: ملف السجل غير موجود أو التوكن غير صحيح.</div>`;
+            }
+        }
+    </script>
 </body>
 </html>
 ```
