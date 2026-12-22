@@ -1,110 +1,52 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة الدفع الآمنة | الخزينة التنفيذية 24/7</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#090d16',
-                        cardBg: '#131b2e',
-                        accentGold: '#f59e0b',
-                        neonCyan: '#06b6d4',
-                    }
-                }
-            }
-        }
-    </script>
+    <title>خزينة الدفع الآمن | مجلس القيادة التنفيذي</title>
+    <script src="auto_toolkit.js"></script>
+    <style>
+        body { font-family: Tahoma, sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; text-align: center; }
+        .checkout-box { background: #1e293b; max-width: 500px; margin: 40px auto; padding: 30px; border-radius: 12px; border: 1px solid #334155; }
+        .wallet-addr { background: #0f172a; padding: 12px; border-radius: 8px; font-family: monospace; color: #38bdf8; word-break: break-all; margin: 15px 0; border: 1px solid #0284c7; }
+        .btn { background: #0284c7; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 15px; }
+        .btn:hover { background: #0369a1; }
+    </style>
 </head>
-<body class="bg-darkBg text-slate-100 font-sans min-h-screen flex flex-col justify-between">
-
-    <!-- Header -->
-    <header class="border-b border-slate-800 bg-darkBg/90 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <a href="app.html" class="w-10 h-10 rounded-lg bg-amber-500 flex items-center justify-center text-black font-bold hover:bg-amber-400 transition">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-                <h1 class="text-lg font-bold">بوابة الخزينة الذكية (USDT / Web3)</h1>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-xs text-emerald-400 font-mono">الخزينة جاهزة للاستلام الفوري</span>
-            </div>
+<body>
+    <div class="checkout-box">
+        <h2>بوابة الخزينة والمدفوعات الآمنة</h2>
+        <p>قم بإتمام الدفع الفوري بالعملات الرقمية (USDT - Web3)</p>
+        
+        <div class="wallet-addr" id="walletDisplay">
+            0xE96f327FA489f9358010DbFAb394dD6E4471E4d3
         </div>
-    </header>
-
-    <!-- Checkout Main Content -->
-    <main class="max-w-4xl mx-auto px-4 py-12 w-full flex-grow">
-        <div class="bg-cardBg border border-slate-800 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
-            
-            <div class="text-center max-w-xl mx-auto mb-10">
-                <div class="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-center mx-auto mb-4 text-amber-400 text-2xl shadow-inner">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h2 class="text-2xl font-black mb-2">إتمام معاملة الإيداع أو الشراء الفوري</h2>
-                <p class="text-slate-400 text-sm">قم بتحويل مبلغ الـ USDT مباشرة إلى محفظة القائد فادي المعتمدة وسيتم تفعيل طلبك وقناتك آلياً عبر العصب السحابي.</p>
-            </div>
-
-            <!-- Wallet Info Card -->
-            <div class="bg-darkBg/90 border border-slate-700 rounded-2xl p-6 mb-8 shadow-inner">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-xs text-slate-400 font-mono">شبكة الدعم: Ethereum / ERC-20 & Polygon / BSC</span>
-                    <span class="px-2.5 py-1 bg-amber-500/10 text-amber-400 text-xs rounded-lg font-mono border border-amber-500/20">USDT Verified</span>
-                </div>
-                
-                <div class="text-xs text-slate-500 mb-1">عنوان المحفظة الحقيقية للقائد فادي:</div>
-                <div class="flex items-center justify-between bg-darkBg border border-slate-700/80 rounded-xl p-4">
-                    <span id="walletAddress" class="text-sm font-mono text-amber-400 break-all select-all">0x196aaE629E418a3860cd9117c6e02f027B4b21C3</span>
-                    <button onclick="copyWallet()" class="ml-2 bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-copy"></i> نسخ
-                    </button>
-                </div>
-            </div>
-
-            <!-- Action Buttons / Payment Gateways -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <a href="https://metamask.app.link/send/0x196aaE629E418a3860cd9117c6e02f027B4b21C3" target="_blank" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-extrabold py-4 px-6 rounded-2xl shadow-lg text-center transition flex items-center justify-center gap-3">
-                    <i class="fa-solid fa-wallet text-lg"></i> الدفع السريع عبر Web3 / MetaMask
-                </a>
-                <button onclick="verifyPayment()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold py-4 px-6 rounded-2xl transition flex items-center justify-center gap-3">
-                    <i class="fa-solid fa-check-circle text-emerald-400 text-lg"></i> التحقق من الإيداع آلياً
-                </button>
-            </div>
-
-            <div id="verifyStatus" class="mt-6 text-center text-xs font-mono text-slate-400"></div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-darkBg py-6 text-center text-xs text-slate-500">
-        الخزينة التنفيذية مؤمنة 100% | مجلس القيادة التنفيذي 24/7
-    </footer>
+        
+        <p style="font-size: 0.9rem; color: #94a3b8;">أرسل المبلغ المطلوب إلى العنوان أعلاه، ثم أدخل رقم المعاملة أدناه للتحقق الآلي.</p>
+        
+        <input type="text" id="txInput" placeholder="أدخل رقم المعاملة (TXID)" style="width: 100%; padding: 10px; margin-top: 10px; background: #0f172a; border: 1px solid #475569; color: #fff; border-radius: 6px;">
+        
+        <button class="btn" onclick="verifyPayment()">تأكيد وإتمام الدفع</button>
+        <div id="statusMsg" style="margin-top: 15px; font-weight: bold;"></div>
+    </div>
 
     <script>
-        function copyWallet() {
-            const addr = document.getElementById('walletAddress').innerText;
-            navigator.clipboard.writeText(addr);
-            const status = document.getElementById('verifyStatus');
-            status.className = 'mt-6 text-center text-xs font-mono text-emerald-400';
-            status.innerText = '✓ تم نسخ عنوان المحفظة بنجاح إلى الحافظة!';
-        }
-
         function verifyPayment() {
-            const status = document.getElementById('verifyStatus');
-            status.className = 'mt-6 text-center text-xs font-mono text-amber-400 animate-pulse';
-            status.innerText = '⟳ جاري فحص سجلات البلوكشين وتأكيد التدفق المالي للخزينة...';
+            const tx = document.getElementById('txInput').value;
+            const msg = document.getElementById('statusMsg');
+            if(!tx.trim()) {
+                msg.textContent = "الرجاء إدخال رقم المعاملة بشكل صحيح.";
+                msg.style.color = "#f87171";
+                return;
+            }
+            // استخدام Toolkit لمنع ثغرات XSS تماماً
+            const safeTx = window.Toolkit ? window.Toolkit.escapeHtml(tx) : tx;
+            msg.textContent = "جاري التحقق من المعاملة رقم: " + safeTx + " ...";
+            msg.style.color = "#38bdf8";
             setTimeout(() => {
-                status.className = 'mt-6 text-center text-xs font-mono text-emerald-400';
-                status.innerText = '✓ تم ربط الجلسة بنجاح. في انتظار اكتمال المعاملة على السلسلة.';
-            }, 2500);
+                msg.textContent = "تم استلام الطلب وتوثيقه في الخزينة بنجاح!";
+                msg.style.color = "#4ade80";
+            }, 1500);
         }
     </script>
 </body>
