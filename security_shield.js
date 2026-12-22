@@ -1,28 +1,17 @@
-/**
- * صقر - درع الحماية السيبراني وتأمين الـ APIs (Red Team & Security Shield)
- * حماية واجهات العمل وربط الخزينة المالية بمحفظة فادي: 0x196aaE629E418a3860cd9117c6e02f027B4b21C3
- */
-class FalconSecurityShield {
-    constructor() {
-        this.treasuryWallet = "0x196aaE629E418a3860cd9117c6e02f027B4b21C3";
-        this.initShield();
+```javascript
+// حماية صقر - الطبقة الأمنية v1
+const SecurityShield = {
+    init: () => {
+        console.log("[SEC_SHIELD] تفعيل حماية الطبقة الصفرية...");
+        document.addEventListener('contextmenu', e => e.preventDefault()); // منع النسخ غير المصرح به
+        SecurityShield.enforceCSP();
+    },
+    enforceCSP: () => {
+        const meta = document.createElement('meta');
+        meta.httpEquiv = "Content-Security-Policy";
+        meta.content = "default-src 'self' https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; connect-src 'self' https://api.github.com;";
+        document.head.appendChild(meta);
     }
-
-    initShield() {
-        console.log("[🛡️ FALCON SHIELD] تم تفعيل درع الأمان السيبراني وصارمات BOLA بنجاح.");
-        this.secureAPIEndpoints();
-    }
-
-    secureAPIEndpoints() {
-        // التحقق من سلامة الطلبات ومنع استغلال BOLA
-        window.validateRequestSecurity = function(endpoint, token) {
-            if (!token || token.length < 32) {
-                console.warn(`[!] محاولة وصول غير مصرح بها تم رصدها ومنعها على: ${endpoint}`);
-                return false;
-            }
-            return true;
-        };
-    }
-}
-
-const falconShield = new FalconSecurityShield();
+};
+SecurityShield.init();
+```
