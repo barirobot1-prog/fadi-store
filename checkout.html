@@ -16,7 +16,7 @@
     </div>
     <div class="p-3.5 rounded-2xl bg-slate-950 border border-emerald-500/40 flex items-center justify-between">
       <span class="text-xs font-bold text-slate-300">المبلغ المطلوب (الباقة الكاملة / خدمة 24 ساعة):</span>
-      <span class="text-lg font-black text-emerald-300">15 USDT</span>
+      <span class="text-lg font-black text-emerald-300">5 USDT</span>
     </div>
 
     <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5 text-center">
@@ -43,7 +43,7 @@
     function verifyTx(){
       const tx = document.getElementById('tx-hash').value.trim();
       if(!tx){ alert('أدخل رقم المعاملة TxHash أولاً.'); return; }
-      const msg = encodeURIComponent('مرحباً، قمت بتحويل 15 USDT. رقم المعاملة TxHash: ' + tx);
+      const msg = encodeURIComponent('مرحباً، قمت بتحويل 5 USDT. رقم المعاملة TxHash: ' + tx);
       const base = 'https://t.me/';
       if(base.includes('t.me') || base.includes('wa.me')) window.open(base + (base.includes('?') ? '&text=' : '?text=') + msg, '_blank');
       else alert('تم تسجيل رقم المعاملة: ' + tx + ' — تواصل معنا عبر: ' + base);
