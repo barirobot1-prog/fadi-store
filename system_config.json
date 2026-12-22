@@ -1,0 +1,7 @@
+{
+  "status": "OPERATIONAL",
+  "wallet": "0xE96f327FA489f9358010DbFAb394dD6E4471E4d3",
+  "security_mode": "STRICT",
+  "webhook_handler": "ACTIVE",
+  "last_audit": "SECURE_BY_DESIGN"
+}
