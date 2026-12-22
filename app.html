@@ -1,67 +1,43 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أداة الفواتير والأرباح — Fadi Digital Studio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
-  <style>*{font-family:'Cairo',sans-serif}@media print{.no-print{display:none!important}}</style>
+    <meta charset="UTF-8">
+    <title>لوحة عمليات النخبة | 24/7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#060a14] text-slate-100 min-h-screen p-4">
-  <div class="max-w-3xl mx-auto space-y-5">
-    <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
-      <a href="index.html" class="font-black text-amber-400 text-sm">👑 Fadi Digital Studio</a>
-      <div class="flex gap-2">
-        <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs">🖨️ طباعة / PDF</button>
-        <a href="checkout.html" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">💎 ترقية Pro (15 USDT)</a>
-      </div>
+<body class="bg-black text-white p-8">
+    <header class="flex justify-between border-b border-slate-700 pb-4 mb-8">
+        <h2 class="text-xl text-emerald-400">لوحة التحكم السحابية</h2>
+        <div id="wallet-status" class="text-sm">محفظة فادي: 0xf79...bB63</div>
+    </header>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- أداة الهجوم الأخلاقي -->
+        <section class="bg-slate-900 p-6 rounded-lg border border-slate-700">
+            <h3 class="text-lg mb-4 text-emerald-400">محرك Payload Forge (مِداد & نبراس)</h3>
+            <input type="text" id="target" placeholder="الهدف (Target URL)" class="w-full p-2 mb-4 bg-slate-800 rounded border border-slate-600">
+            <button onclick="generatePayload()" class="w-full bg-emerald-600 py-2 rounded">توليد هجوم BOLA</button>
+            <textarea id="output" class="w-full mt-4 h-32 bg-black p-2 text-xs font-mono"></textarea>
+        </section>
+
+        <!-- الخزينة -->
+        <section class="bg-slate-900 p-6 rounded-lg border border-slate-700">
+            <h3 class="text-lg mb-4 text-emerald-400">بوابة التحصيل (نديم)</h3>
+            <div class="text-center p-4">
+                <p class="mb-4">إيداع مكافأة Bug Bounty:</p>
+                <a href="https://t.me/fadi_cmd" class="block bg-blue-600 py-3 rounded-lg">دفع USDT (TRC20)</a>
+            </div>
+        </section>
     </div>
 
-    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-      <h1 class="text-xl font-black text-white">🧾 مولّد الفواتير وحاسبة صافي الربح الفورية</h1>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 no-print">
-        <input id="item-name" type="text" placeholder="اسم المنتج أو الخدمة" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-        <input id="item-price" type="number" placeholder="سعر البيع ($)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-        <input id="item-cost" type="number" placeholder="التكلفة ($)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-      </div>
-      <button onclick="addRow()" class="no-print w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">➕ إضافة للفاتورة</button>
-
-      <div id="rows" class="space-y-2 text-xs"></div>
-
-      <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800 text-center">
-        <div class="p-3 rounded-xl bg-slate-950"><div class="text-[10px] text-slate-400">إجمالي المبيعات</div><div id="tot-rev" class="text-base font-black text-cyan-300">$0</div></div>
-        <div class="p-3 rounded-xl bg-slate-950"><div class="text-[10px] text-slate-400">إجمالي التكلفة</div><div id="tot-cost" class="text-base font-black text-amber-300">$0</div></div>
-        <div class="p-3 rounded-xl bg-slate-950"><div class="text-[10px] text-slate-400">صافي الربح</div><div id="tot-net" class="text-base font-black text-emerald-300">$0</div></div>
-      </div>
-    </div>
-  </div>
-  <script>
-    let items = JSON.parse(localStorage.getItem('fadi_inv_items') || '[]');
-    function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-    function render(){
-      const el=document.getElementById('rows');
-      let rev=0, cost=0;
-      el.innerHTML = items.map((x,i)=>{
-        rev += Number(x.p||0); cost += Number(x.c||0);
-        return '<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800"><span class="font-bold text-white">'+esc(x.n)+'</span><div class="flex items-center gap-3"><span class="text-cyan-300">$'+Number(x.p||0).toFixed(2)+'</span><span class="text-emerald-300">ربح: $'+(Number(x.p||0)-Number(x.c||0)).toFixed(2)+'</span><button onclick="delRow('+i+')" class="no-print text-rose-400 font-bold">✕</button></div></div>';
-      }).join('') || '<div class="text-center text-slate-500 py-4">أضف أول بند لحساب الفاتورة والربح فوراً.</div>';
-      document.getElementById('tot-rev').textContent = '$' + rev.toFixed(2);
-      document.getElementById('tot-cost').textContent = '$' + cost.toFixed(2);
-      document.getElementById('tot-net').textContent = '$' + (rev - cost).toFixed(2);
-      localStorage.setItem('fadi_inv_items', JSON.stringify(items));
-    }
-    function addRow(){
-      const n=document.getElementById('item-name').value.trim();
-      const p=parseFloat(document.getElementById('item-price').value||'0');
-      const c=parseFloat(document.getElementById('item-cost').value||'0');
-      if(!n) return;
-      items.push({n,p,c});
-      document.getElementById('item-name').value=''; document.getElementById('item-price').value=''; document.getElementById('item-cost').value='';
-      render();
-    }
-    function delRow(i){ items.splice(i,1); render(); }
-    render();
-  </script>
+    <script>
+        function generatePayload() {
+            const target = document.getElementById('target').value;
+            const output = document.getElementById('output');
+            output.value = `[BOLA_PAYLOAD_GEN] Target: ${target}\nMethod: PUT\nPayload: {"id": 1001, "role": "admin"}\nStatus: Ready for Injection...`;
+        }
+    </script>
 </body>
 </html>
+```
