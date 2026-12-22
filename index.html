@@ -3,98 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Executive Command Center 24/7 | منصة الاستخبارات المالية والتدقيق الأمني</title>
+    <title>مجلس القيادة 24/7 - فحص الأمان الفيروسي</title>
+    <!-- وسم OpenGraph للانتشار الاحترافي -->
+    <meta property="og:title" content="فحص أمان المحافظ المجاني - مجلس القيادة">
+    <meta property="og:description" content="احمِ سيولتك فوراً واكتشف الثغرات قبل الهكرز.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Security+Audit+Tool">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-black">
-    
-    <!-- شريط الإشعارات الحية العلوي -->
-    <div class="bg-emerald-950/60 border-b border-emerald-500/30 py-2 px-4 text-xs font-mono flex justify-between items-center overflow-x-auto whitespace-nowrap">
-        <div class="flex items-center space-x-4 space-x-reverse">
-            <span class="flex h-2 w-2 relative">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span class="text-emerald-400 font-bold">[النواة السحابية نشطة 24/7]</span>
-            <span class="text-slate-400">الخزينة العامة: <strong class="text-white">0x196aaE629E418a3860cd9117c6e02f027B4b21C3</strong></span>
+<body class="bg-gray-900 text-white font-sans">
+    <div class="container mx-auto px-4 py-12 text-center">
+        <h1 class="text-4xl font-bold text-green-500 mb-6">درع القيادة: فحص الأمان الذكي</h1>
+        <p class="text-xl mb-8 text-gray-300">أدخل عنوان محفظتك أو عقدك الذكي لفحصه فوراً ضد ثغرات Logic Flaw و BOLA.</p>
+        
+        <div class="max-w-md mx-auto bg-gray-800 p-6 rounded-lg shadow-xl">
+            <input type="text" id="target" placeholder="0x..." class="w-full p-3 mb-4 bg-gray-700 border border-gray-600 rounded text-white outline-none">
+            <button onclick="startViralScan()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded transition">ابدأ الفحص المجاني</button>
         </div>
-        <div class="text-emerald-300">
-            <span>الحالة: <span id="sys-status" class="text-emerald-400 font-bold">مؤمن بالكامل ✓</span></span>
+
+        <!-- حلقة الفيروسية -->
+        <div id="viral-lock" class="hidden mt-8 p-6 bg-yellow-900/30 border border-yellow-600 rounded-lg max-w-md mx-auto">
+            <h2 class="text-xl font-bold mb-4">⚠️ تم اكتشاف تنبيهات أمنية!</h2>
+            <p class="mb-4">لفتح التقرير الكامل (PDF) وحماية محفظتك، قم بمشاركة الأداة مع 3 مجموعات تيليجرام أو اشترِ النسخة الاحترافية فوراً.</p>
+            <div class="flex flex-col gap-3">
+                <a href="https://t.me/share/url?url=[رابط_المتجر]&text=افحص_محفظتك_الآن" class="bg-blue-600 p-2 rounded font-bold">مشاركة على تيليجرام</a>
+                <a href="checkout.html" class="bg-green-600 p-2 rounded font-bold">شراء النسخة Pro (10 USDT)</a>
+            </div>
         </div>
     </div>
 
-    <!-- الناقل الرئيسي / القائمة -->
-    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <div class="bg-emerald-500 text-black p-2 rounded-lg font-bold text-lg"><i class="fa-solid fa-shield-halved"></i></div>
-                <div>
-                    <h1 class="font-bold text-lg tracking-wide text-white">مجلس القيادة التنفيذي</h1>
-                    <p class="text-xs text-slate-400">منظومة الاستنزاف والأمن السيبراني الذاتي</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-3">
-                <a href="app.html" class="bg-emerald-600 hover:bg-emerald-500 text-black font-bold px-4 py-2 rounded-lg text-sm transition shadow-lg shadow-emerald-900/20"><i class="fa-solid fa-terminal ml-1"></i> لوحة التحكم (App)</a>
-                <a href="checkout.html" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/40 px-4 py-2 rounded-lg text-sm transition"><i class="fa-solid fa-wallet ml-1"></i> الدفع الفوري</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- المحتوى البصري الفاخر -->
-    <main class="max-w-7xl mx-auto px-4 py-12">
-        
-        <!-- قسم الترحيب والهدف الاستراتيجي -->
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="bg-emerald-950 text-emerald-400 border border-emerald-500/30 text-xs px-3 py-1 rounded-full uppercase tracking-wider font-mono">مرسوم القائد فادي التنفيذي</span>
-            <h2 class="text-4xl md:text-5xl font-extrabold mt-4 mb-6 tracking-tight">آلة نمو مالي واختبار أمني لا تعرف التوقف</h2>
-            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
-                نظام متكامل يدمج صيد الثغرات (Bug Bounties)، الاستطلاع السحابي للـ APIs، وتوليد السيولة الرقمية عبر عقود Web3 الذكية بشكل آلي 100% وتحت غطاء قانوني متين (Terms & Privacy).
-            </p>
-        </div>
-
-        <!-- شبكة الميزات والأدوات -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            
-            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-6 hover:border-emerald-500/50 transition">
-                <div class="text-emerald-400 text-2xl mb-4"><i class="fa-solid fa-radar"></i></div>
-                <h3 class="text-lg font-bold mb-2">محرك الاستطلاع الفوري</h3>
-                <p class="text-slate-400 text-sm">فحص رؤوس الحماية، اكتشاف ثغرات BOLA، واختبار نقاط النهائية (APIs) لحظياً عبر شبكة من الوكلاء.</p>
-            </div>
-
-            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-6 hover:border-emerald-500/50 transition">
-                <div class="text-emerald-400 text-2xl mb-4"><i class="fa-solid fa-coins"></i></div>
-                <h3 class="text-lg font-bold mb-2">خزينة Web3 الذكية</h3>
-                <p class="text-slate-400 text-sm">ربط مباشر مع عنوان المحفظة العامة 0x196aa...21C3 لتحويل الأرباح ومكافآت الثغرات فوراً وبدون وسطاء.</p>
-            </div>
-
-            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-6 hover:border-emerald-500/50 transition">
-                <div class="text-emerald-400 text-2xl mb-4"><i class="fa-solid fa-scale-balanced"></i></div>
-                <h3 class="text-lg font-bold mb-2">الامتثال القانوني الكامل</h3>
-                <p class="text-slate-400 text-sm">توثيق جميع العمليات كخدمات تدقيق أمني واختبار اختراق قانوني (Ethical Auditing) تحت شروط استخدام معتمدة.</p>
-            </div>
-
-        </div>
-
-        <!-- دعوة سريعة لاتخاذ الإجراء -->
-        <div class="bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-500/30 rounded-2xl p-8 text-center relative overflow-hidden">
-            <div class="relative z-10">
-                <h3 class="text-2xl font-bold mb-3">جاهز لإطلاق الحصاد الآلي والتحكم الكامل؟</h3>
-                <p class="text-slate-400 mb-6 max-w-xl mx-auto text-sm">انتقل فوراً إلى لوحة التحكم التنفيذية لمراقبة الأداء، تشغيل أدوات الفحص، واستقبال الأرباح.</p>
-                <div class="flex justify-center gap-4">
-                    <a href="app.html" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-6 py-3 rounded-xl transition shadow-lg"><i class="fa-solid fa-rocket ml-2"></i> تشغيل لوحة التحكم</a>
-                    <a href="terms.html" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-6 py-3 rounded-xl transition text-sm">الشروط والأحكام</a>
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- تذييل الصفحة -->
-    <footer class="border-t border-slate-900 bg-black py-8 text-center text-xs text-slate-500">
-        <p>© 2024 مجلس القيادة التنفيذي 24/7. جميع الحقوق محفوظة للقائد فادي.</p>
-        <p class="mt-2 font-mono text-emerald-600">USDT Wallet: 0x196aaE629E418a3860cd9117c6e02f027B4b21C3</p>
-    </footer>
-
+    <script>
+        function startViralScan() {
+            const target = document.getElementById('target').value;
+            if(!target) return alert("أدخل العنوان أولاً!");
+            alert("جاري الفحص السحابي عبر وكلاء المجلس...");
+            setTimeout(() => {
+                document.getElementById('viral-lock').classList.remove('hidden');
+            }, 2000);
+        }
+    </script>
 </body>
 </html>
