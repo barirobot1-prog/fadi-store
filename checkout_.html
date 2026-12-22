@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الدفع الآمنة والتحصيل الفوري | مجلس القيادة التنفيذي 24/7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0fdf4', 500: '#22c55e', 600: '#16a34a', 900: '#14532d' },
+                        dark: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation -->
+    <header class="bg-dark-900 border-b border-slate-800 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white">
+                <i class="fa-solid fa-shield-halved text-sm"></i>
+            </div>
+            <span class="font-bold text-white text-sm sm:text-base">خزينة مجلس القيادة 24/7</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-xs font-mono bg-brand-500/10 text-brand-400 px-3 py-1.5 rounded-lg border border-brand-500/20">
+                <i class="fa-solid fa-lock mr-1"></i> اتصال مشفر 256-bit
+            </span>
+            <a href="app.html" class="text-xs text-slate-400 hover:text-white bg-slate-800 px-3 py-1.5 rounded-lg transition">لوحة القيادة</a>
+        </div>
+    </header>
+
+    <!-- Main Checkout Container -->
+    <main class="max-w-4xl mx-auto w-full p-4 sm:p-6 my-auto">
+        <div class="bg-dark-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            
+            <div class="text-center mb-8">
+                <h1 class="text-2xl font-bold text-white mb-2">إتمام الدفع والاشتراك الفوري</h1>
+                <p class="text-sm text-slate-400">اختر وسيلة الدفع المفضلة لديك لتحويل الأموال أو إتمام التحصيل المباشر للخزينة.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                
+                <!-- USDT Web3 Direct Box -->
+                <div class="bg-dark-950 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-brand-500/50 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-coins text-yellow-500"></i> محفظة Web3 (USDT)
+                            </span>
+                            <span class="text-xs bg-yellow-500/10 text-yellow-400 px-2 py-0.5 rounded font-mono">الشبكة: ERC20 / TRC20</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">عنوان محفظة القائد فادي الرسمية لاستلام المدفوعات مباشرة وبدون وسطاء:</p>
+                        
+                        <div class="bg-dark-900 p-3 rounded-lg border border-slate-800 flex items-center justify-between mb-4">
+                            <span id="walletAddress" class="text-xs font-mono text-brand-400 truncate select-all">0xD101bAC8e2Dcb9E96cDbEd7B3b0e600F90Fbc5D5</span>
+                            <button onclick="copyWallet()" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded text-xs transition">
+                                <i class="fa-regular fa-copy"></i> نسخ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-500 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-check text-brand-500"></i> يتم التحقق من المعاملة فوريًا عبر الـ Blockchain.
+                    </div>
+                </div>
+
+                <!-- Telegram Autostore & Gumroad Checkout -->
+                <div class="bg-dark-950 border border-slate-800 rounded-xl p-5 flex flex-col justify-between hover:border-brand-500/50 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-cart-shopping text-brand-500"></i> متجر البوت السريع
+                            </span>
+                            <span class="text-xs bg-brand-500/10 text-brand-400 px-2 py-0.5 rounded font-mono">تلقائي 24/7</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">استكمل عملية الشراء عبر بوت تيليغرام الرسمي أو من خلال بوابات الدفع المدعومة:</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <a href="https://t.me/fadi_autostore_bot" target="_blank" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-brand-600/20">
+                                <i class="fa-brands fa-telegram text-base"></i> الانتقال لبوت المتجر الرسمي
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-500 flex items-center gap-1">
+                        <i class="fa-solid fa-bolt text-yellow-500"></i> تسليم رقمي فوري للمنتجات والخدمات البرمجية.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Action Status Banner -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 text-center">
+                <p class="text-xs text-slate-400">
+                    جميع الأموال المحصلة توجّه حصرياً إلى الخزينة المركزية للقائد فادي. نظام الدفع مؤمن بالكامل ليعمل على مدار الساعة.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+        مجلس القيادة التنفيذي 24/7 &copy; جميع الحقوق محفوظة للقائد فادي.
+    </footer>
+
+    <script>
+        function copyWallet() {
+            const address = document.getElementById('walletAddress').innerText;
+            navigator.clipboard.writeText(address).then(() => {
+                alert('تم نسخ عنوان المحفظة بنجاح!');
+            });
+        }
+    </script>
+</body>
+</html>
