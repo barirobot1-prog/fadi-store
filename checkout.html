@@ -2,17 +2,27 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>بوابة الدفع الآمنة | مجلس القيادة 24/7</title>
-    <style>body{font-family: sans-serif; text-align: center; padding: 50px; background: #0f0f0f; color: #fff;}</style>
+    <title>خزينة القيادة التنفيذية 24/7 | نظام الدفع</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0a0a0a; color: #00ff41; text-align: center; padding: 50px; }
+        .vault-card { border: 2px solid #00ff41; padding: 30px; border-radius: 15px; max-width: 500px; margin: auto; background: #111; }
+        .address { font-family: monospace; background: #000; padding: 10px; border: 1px solid #333; display: block; margin: 20px 0; word-break: break-all; }
+        button { background: #00ff41; color: #000; border: none; padding: 15px 30px; font-weight: bold; cursor: pointer; border-radius: 5px; }
+    </style>
 </head>
 <body>
-    <h1>إتمام عملية الاستثمار</h1>
-    <p>محفظة USDT (TRC20): <code>0xD101bAC8e2Dcb9E96cDbEd7B3b0e600F90Fbc5D5</code></p>
-    <div id="payment-gateway">
-        <button onclick="window.location.href='https://t.me/fadi_autostore_bot'">إرسال تأكيد الدفع عبر بوت القيادة</button>
+    <div class="vault-card">
+        <h2>مركز الخزينة التنفيذي</h2>
+        <p>محفظة استلام الأرباح والمكافآت (USDT/Web3):</p>
+        <code class="address">0xf79001998bEca5911629BCf189b61Cd18Bd6bB63</code>
+        <p>حالة السيولة: <strong>مفعلة (24/7)</strong></p>
+        <button onclick="copyAddress()">نسخ عنوان المحفظة</button>
     </div>
     <script>
-        console.log("محفظة الخزينة مفعلة: 0xD101bAC8e2Dcb9E96cDbEd7B3b0e600F90Fbc5D5");
+        function copyAddress() {
+            navigator.clipboard.writeText("0xf79001998bEca5911629BCf189b61Cd18Bd6bB63");
+            alert("تم نسخ عنوان المحفظة بنجاح - القائد فادي، نحن في انتظار التدفقات.");
+        }
     </script>
 </body>
 </html>
