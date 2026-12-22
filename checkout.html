@@ -2,52 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>خزينة الدفع الآمن | مجلس القيادة التنفيذي</title>
-    <script src="auto_toolkit.js"></script>
-    <style>
-        body { font-family: Tahoma, sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; text-align: center; }
-        .checkout-box { background: #1e293b; max-width: 500px; margin: 40px auto; padding: 30px; border-radius: 12px; border: 1px solid #334155; }
-        .wallet-addr { background: #0f172a; padding: 12px; border-radius: 8px; font-family: monospace; color: #38bdf8; word-break: break-all; margin: 15px 0; border: 1px solid #0284c7; }
-        .btn { background: #0284c7; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 15px; }
-        .btn:hover { background: #0369a1; }
-    </style>
+    <title>بوابة الدفع الآمنة | مجلس القيادة 24/7</title>
+    <style>body{font-family: sans-serif; text-align: center; padding: 50px; background: #0f0f0f; color: #fff;}</style>
 </head>
 <body>
-    <div class="checkout-box">
-        <h2>بوابة الخزينة والمدفوعات الآمنة</h2>
-        <p>قم بإتمام الدفع الفوري بالعملات الرقمية (USDT - Web3)</p>
-        
-        <div class="wallet-addr" id="walletDisplay">
-            0xE96f327FA489f9358010DbFAb394dD6E4471E4d3
-        </div>
-        
-        <p style="font-size: 0.9rem; color: #94a3b8;">أرسل المبلغ المطلوب إلى العنوان أعلاه، ثم أدخل رقم المعاملة أدناه للتحقق الآلي.</p>
-        
-        <input type="text" id="txInput" placeholder="أدخل رقم المعاملة (TXID)" style="width: 100%; padding: 10px; margin-top: 10px; background: #0f172a; border: 1px solid #475569; color: #fff; border-radius: 6px;">
-        
-        <button class="btn" onclick="verifyPayment()">تأكيد وإتمام الدفع</button>
-        <div id="statusMsg" style="margin-top: 15px; font-weight: bold;"></div>
+    <h1>إتمام عملية الاستثمار</h1>
+    <p>محفظة USDT (TRC20): <code>0xD101bAC8e2Dcb9E96cDbEd7B3b0e600F90Fbc5D5</code></p>
+    <div id="payment-gateway">
+        <button onclick="window.location.href='https://t.me/fadi_autostore_bot'">إرسال تأكيد الدفع عبر بوت القيادة</button>
     </div>
-
     <script>
-        function verifyPayment() {
-            const tx = document.getElementById('txInput').value;
-            const msg = document.getElementById('statusMsg');
-            if(!tx.trim()) {
-                msg.textContent = "الرجاء إدخال رقم المعاملة بشكل صحيح.";
-                msg.style.color = "#f87171";
-                return;
-            }
-            // استخدام Toolkit لمنع ثغرات XSS تماماً
-            const safeTx = window.Toolkit ? window.Toolkit.escapeHtml(tx) : tx;
-            msg.textContent = "جاري التحقق من المعاملة رقم: " + safeTx + " ...";
-            msg.style.color = "#38bdf8";
-            setTimeout(() => {
-                msg.textContent = "تم استلام الطلب وتوثيقه في الخزينة بنجاح!";
-                msg.style.color = "#4ade80";
-            }, 1500);
-        }
+        console.log("محفظة الخزينة مفعلة: 0xD101bAC8e2Dcb9E96cDbEd7B3b0e600F90Fbc5D5");
     </script>
 </body>
 </html>
