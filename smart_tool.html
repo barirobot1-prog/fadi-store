@@ -1,37 +1,28 @@
 ```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>Lv.1 Command Center | مداد</title>
-    <style>
-        body { font-family: sans-serif; background: #0a0a0a; color: #00ff41; padding: 20px; }
-        .card { border: 1px solid #00ff41; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
-        button { background: #00ff41; color: #000; border: none; padding: 10px; cursor: pointer; font-weight: bold; }
-    </style>
-</head>
+<html>
+<head><title>Smart Recon Orchestrator v1</title></head>
 <body>
-    <h1>مركز قيادة مِداد (24/7)</h1>
-    <div class="card">
-        <h3>إدارة الخزينة (USDT)</h3>
-        <p>المحفظة النشطة: 0xE96f327FA489f9358010DbFAb394dD6E4471E4d3</p>
-        <button onclick="generatePaymentLink()">توليد رابط دفع سريع</button>
-    </div>
-    <div class="card">
-        <h3>النشر السحابي التلقائي</h3>
-        <button onclick="deployFiles()">نشر التحديثات لـ GitHub</button>
-    </div>
-    <script>
-        function generatePaymentLink() {
-            const amount = prompt("أدخل المبلغ بالـ USDT:");
-            const link = `https://metamask.app.link/send/0xE96f327FA489f9358010DbFAb394dD6E4471E4d3?value=${amount}e18`;
-            alert("رابط الدفع المولد: " + link);
-        }
-        function deployFiles() {
-            alert("يارا: بدء عملية النشر السحابي عبر GitHub API...");
-            // هنا يتم الربط البرمجي مع GitHub API
-        }
-    </script>
+  <h2>Orchestrator: Endpoint Analysis & Payload Gen</h2>
+  <textarea id="rawData" placeholder="Paste raw scan data here..."></textarea>
+  <button onclick="processData()">Analyze & Generate Payloads</button>
+  <div id="result"></div>
+  <script>
+    function processData() {
+      const input = document.getElementById('rawData').value;
+      // محرك استخلاص الروابط والتحقق من الـ Endpoints
+      const endpoints = input.match(/https?:\/\/[^\s]+/g) || [];
+      let output = "<h3>Detected Endpoints:</h3><ul>";
+      endpoints.forEach(url => {
+        output += `<li>${url} | <button onclick="genPayload('${url}')">Gen Payload</button></li>`;
+      });
+      document.getElementById('result').innerHTML = output + "</ul>";
+    }
+    function genPayload(url) {
+      const payload = `curl -X POST ${url} -H "X-HMAC-Signature: ${Math.random().toString(36)}" -d "id=1&action=bypass"`;
+      alert("Payload generated: " + payload);
+    }
+  </script>
 </body>
 </html>
 ```
