@@ -1,53 +1,87 @@
-==================================================
-🚀 الحملة الفيروسية الكبرى: أداة فحص محفظة Web3 السيبرانية (v6)
-==================================================
-عنوان المحفظة المدمج لاستلام USDT مباشرة: 
-0x196aaE629E418a3860cd9117c6e02f027B4b21C3
+```html
+<!-- الحملة الفيروسية الخارقة v7 - يزن (Viral Growth Engine) -->
+<div id="viral-growth-widget" class="max-w-xl mx-auto bg-slate-900 border border-emerald-500/30 rounded-2xl p-6 shadow-2xl text-white my-8">
+    <div class="text-center">
+        <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">حلقة فيروسية 24/7 (Viral Loop)</span>
+        <h2 class="text-2xl font-black mt-3 text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">احصل على أداة صيد الثغرات المدفوعة مجاناً!</h2>
+        <p class="text-slate-400 text-sm mt-2">لكشف الثغرات وتحقيق أرباح USDT فورية، شارك رابط المنصة مع أصدقائك أو في 3 مجموعات نشطة لتفتح لك الأداة حصرياً.</p>
+    </div>
 
---- [محتوى رسائل الانتشار الجاهزة للنسخ والنشر الفوري] ---
+    <div class="mt-6 space-y-4">
+        <!-- شريط التقدم الفيروسي -->
+        <div class="bg-slate-800 rounded-full h-4 p-0.5 border border-slate-700">
+            <div id="share-progress" class="bg-gradient-to-r from-emerald-500 to-cyan-500 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+        <p id="share-status" class="text-center text-xs text-emerald-400 font-mono">مستوى المشاركة: 0/3 مجموعات</p>
 
-1. 📱 رسالة تيليغرام / واتساب (Viral Hook):
-"🔥 تحذير أمني لجميع مستثمري الكريبتو! هل محفظتك آمنة ضد ثغرات العقود الذكية؟
-قم بفحص محفظتك فوراً مجاناً عبر أداة مجلس القيادة التنفيذي واكتشف الثغرات قبل فوات الأوان.
-🔗 جرب الأداة الآن (محدودة): [رابط المتجر الخاص بك]
-⚡ شارك الرابط مع 3 مجموعات لفتح تقرير الحماية الشامل فوراً!"
+        <!-- أزرار المشاركة السريعة -->
+        <div class="grid grid-cols-2 gap-3">
+            <button onclick="ViralEngine.shareWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 transition shadow-lg">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span>شارك عبر واتساب</span>
+            </button>
+            <button onclick="ViralEngine.shareTelegram()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 transition shadow-lg">
+                <i class="fab fa-telegram text-lg"></i>
+                <span>شارك عبر تيليغرام</span>
+            </button>
+        </div>
 
-2. 🐦 تغريدة إكس / X (Twitter Growth Post):
-"🚨 اكتشاف ثغرات حرجة في بعض محافظ Web3! 
-لا تترك أموالك عرضة للاختراق. استخدم منصة التحليل والتدقيق المباشر 24/7 لتأمين أصولك الرقمية بالكامل.
-💰 ادعم التطوير أو احصل على النسخة Pro عبر إرسال USDT إلى:
-`0x196aaE629E418a3860cd9117c6e02f027B4b21C3`
-🔗 رابط الفحص المباشر: [رابط المتجر] #Crypto #Web3 #Security #USDT"
+        <!-- زر فتح الأداة بعد إتمام المشاركة -->
+        <button id="unlock-btn" disabled onclick="ViralEngine.grantAccess()" class="w-full bg-slate-800 text-slate-500 font-black py-4 rounded-xl cursor-not-allowed transition duration-300 shadow-xl border border-slate-700">
+            🔒 أكمل المشاركات لفتح أداة صيد الثغرات الفورية
+        </button>
+    </div>
 
---- [كود محرك الفيروسية والتوجيه التلقائي (JavaScript)] ---
-```javascript
-// Viral Loop Enforcement Engine v6
-function triggerViralShare(platform) {
-    const userWallet = "0x196aaE629E418a3860cd9117c6e02f027B4b21C3";
-    const shareText = encodeURIComponent("🔥 افحص محفظتك الآن مجاناً عبر منصة القيادة التنفيذية 24/7 واحمِ أصولك الرقمية: ");
-    const shareUrl = encodeURIComponent(window.location.href);
+    <!-- صندوق الدفع المباشر للخزينة -->
+    <div class="mt-6 pt-4 border-t border-slate-800 text-center">
+        <p class="text-xs text-slate-400">أو تخطَ المشاركة وادعم الخزينة مباشرة عبر USDT:</p>
+        <a href="checkout.html?amount=50" class="inline-block mt-2 bg-gradient-to-r from-emerald-500 to-cyan-600 text-slate-950 font-black text-sm px-6 py-2.5 rounded-lg shadow-lg hover:opacity-90 transition">
+            ⚡ دفع سريع (50 USDT) لخزينة القائد
+        </a>
+    </div>
+</div>
 
-    let redirectLink = "";
-    if(platform === 'whatsapp') {
-        redirectLink = `https://api.whatsapp.com/send?text=${shareText}%20${shareUrl}`;
-    } else if(platform === 'telegram') {
-        redirectLink = `https://t.me/share/url?url=${shareUrl}&text=${shareText}`;
-    } else if(platform === 'twitter') {
-        redirectLink = `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
+<script>
+const ViralEngine = {
+    sharesCount: 0,
+    targetShares: 3,
+    appUrl: window.location.origin + window.location.pathname,
+    
+    updateUI() {
+        let percent = (this.sharesCount / this.targetShares) * 100;
+        document.getElementById('share-progress').style.width = percent + '%';
+        document.getElementById('share-status').innerText = `مستوى المشاركة: ${this.sharesCount}/${this.targetShares} مجموعات`;
+        
+        if (this.sharesCount >= this.targetShares) {
+            let btn = document.getElementById('unlock-btn');
+            btn.disabled = false;
+            btn.className = "w-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black py-4 rounded-xl cursor-pointer transition duration-300 shadow-2xl hover:scale-[1.02]";
+            btn.innerText = "🚀 تم فتح الأداة! انقر للبدء الفوري";
+        }
+    },
+
+    shareWhatsApp() {
+        let text = encodeURIComponent("🔥 اكتشف أقوى منصة صيد ثغرات وأدوات أتمتة ربحية مجانية 24/7! انضم الآن: " + this.appUrl);
+        window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+        this.registerShare();
+    },
+
+    shareTelegram() {
+        let text = encodeURIComponent("🚀 منصة التشغيل الذاتي والربح بالـ USDT لخزينة القائد فادي. جرب الأدوات مجاناً: " + this.appUrl);
+        window.open(`https://t.me/share/url?url=${this.appUrl}&text=${text}`, '_blank');
+        this.registerShare();
+    },
+
+    registerShare() {
+        if (this.sharesCount < this.targetShares) {
+            this.sharesCount++;
+            this.updateUI();
+        }
+    },
+
+    grantAccess() {
+        alert("🎉 مبروك! تم فتح كامل أدوات صيد الثغرات وتحميل السكربتات المتقدمة بنجاح.");
+        window.location.href = "smart_tool.html";
     }
-
-    // فتح نافذة المشاركة وتتبع العداد الفيروسي
-    let sharesCount = parseInt(localStorage.getItem('viral_shares') || '0') + 1;
-    localStorage.setItem('viral_shares', sharesCount);
-
-    window.open(redirectLink, '_blank');
-
-    if(sharesCount >= 3) {
-        alert("🎉 مبروك! تم فتح تقرير الأمان الشامل والنسخة الاحترافية مجاناً بناءً على إنجازك للمشاركة الفيروسية.");
-        document.getElementById('proContentLock').style.display = 'none';
-        document.getElementById('proContentUnlocked').style.display = 'block';
-    } else {
-        alert(`⚠️ يتبقى عليك ${3 - sharesCount} مشاركات لفتح التقارير والتحليلات المتقدمة تلقائياً!`);
-    }
-}
-```
+};
+</script>
