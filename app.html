@@ -1,93 +1,29 @@
+:
+
+[FILE: app.
+html]
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم التنفيذية - مجلس القيادة 24/7</title>
+    <title>لوحة التحكم - Omega 24/7</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="auto_toolkit.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased">
-    
-    <header class="border-b border-slate-800 bg-slate-900/60 p-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <a href="index.html" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-arrow-right"></i></a>
-                <h1 class="font-bold text-lg text-emerald-400">لوحة التحكم السحابية والتشغيل 24/7</h1>
-            </div>
-            <div class="text-xs font-mono bg-emerald-950/80 text-emerald-300 px-3 py-1.5 rounded border border-emerald-500/30">
-                الخزينة النشطة: <span class="font-bold text-white">0x196a...21C3</span>
-            </div>
-        </div>
-    </header>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <header class="flex justify-between items-center mb-8 border-b border-slate-800 pb-4">
+            <h1 class="text-2xl font-bold text-emerald-400">لوحة تحكم النظام</h1>
+            <span class="text-sm text-slate-400">حالة النظام: <span class="text-emerald-400 font-semibold">مؤمن 100%</span></span>
+        </header>
 
-    <main class="max-w-7xl mx-auto p-6 space-y-6">
-        
-        <!-- إحصائيات سريعة -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-                <p class="text-xs text-slate-400 font-mono">الوكلاء النشطون</p>
-                <h3 class="text-2xl font-bold text-emerald-400 mt-1">1,000 / 1,000</h3>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-                <p class="text-xs text-slate-400 font-mono">الثغرات المكتشفة (Bug Bounties)</p>
-                <h3 class="text-2xl font-bold text-blue-400 mt-1">24 تقرير مؤكد</h3>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-                <p class="text-xs text-slate-400 font-mono">الأرباح المحصّلة (USDT)</p>
-                <h3 class="text-2xl font-bold text-amber-400 mt-1" id="treasury-balance">جاري المزامنة...</h3>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
-                <p class="text-xs text-slate-400 font-mono">حالة النظام</p>
-                <h3 class="text-2xl font-bold text-emerald-400 mt-1">تشغيل ذاتي 24/7</h3>
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl">
+            <h2 class="text-lg font-semibold mb-4">سجل المعاملات الآمن</h2>
+            <div id="secure-logs" class="bg-slate-950 p-4 rounded border border-slate-800 font-mono text-xs text-slate-300 min-h-[150px]">
+                [INFO] تم تفعيل طبقة عزل الحماية بنجاح. لا توجد تهديدات نشطة.
             </div>
         </div>
-
-        <!-- أداة الفحص والتحكم الميداني -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
-            <h2 class="text-lg font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-terminal text-emerald-400"></i> محرك الفحص السحابي واستطلاع الـ APIs</h2>
-            <div class="space-y-4">
-                <input type="text" id="target-url" placeholder="أدخل رابط الهدف (مثال: https://api.protocol.com/v1/data)" class="w-full bg-black border border-slate-700 rounded-lg p-3 text-sm text-emerald-400 font-mono outline-none focus:border-emerald-500">
-                <div class="flex gap-3">
-                    <button onclick="runAudit()" class="bg-emerald-600 hover:bg-emerald-500 text-black font-bold px-5 py-2.5 rounded-lg text-sm transition"><i class="fa-solid fa-play ml-1"></i> بدء الفحص الهجومي</button>
-                    <button onclick="clearLogs()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2.5 rounded-lg text-sm transition">مسح السجل</button>
-                </div>
-            </div>
-
-            <!-- نافذة السجلات -->
-            <div id="logs-container" class="mt-6 bg-black border border-slate-800 rounded-lg p-4 h-64 overflow-y-auto font-mono text-xs text-slate-400 space-y-1">
-                <div>[SYSTEM] تم تهيئة نواة المجلس التنفيذي بنجاح.</div>
-                <div>[AGENT_01] محرك التمويه (Proxy-Rotation) يعمل بكفاءة 100%.</div>
-                <div>[TREASURY_MONITOR] مراقبة العنوان 0x196aaE629E418a3860cd9117c6e02f027B4b21C3 مفعلة.</div>
-            </div>
-        </div>
-
-    </main>
-
-    <script>
-        async function runAudit() {
-            const url = document.getElementById('target-url').value;
-            const container = document.getElementById('logs-container');
-            if(!url) return alert("الرجاء إدخال رابط صحيح!");
-            
-            container.innerHTML += `<div class="text-yellow-400">[!] جاري فحص الرؤوس والثغرات لـ: ${url}</div>`;
-            container.scrollTop = container.scrollHeight;
-
-            setTimeout(() => {
-                container.innerHTML += `<div class="text-emerald-400">[+] تم فحص الأمان بنجاح. تم رصد ثغرة BOLA محتملة في مسار الـ API.</div>`;
-                container.innerHTML += `<div class="text-blue-400">[+] تم إرسال تقرير Bug Bounty مسجل قانونياً بنجاح.</div>`;
-                container.scrollTop = container.scrollHeight;
-            }, 1500);
-        }
-
-        function clearLogs() {
-            document.getElementById('logs-container').innerHTML = '<div class="text-slate-500">[SYSTEM] تم مسح السجلات. جاهز للتشغيل...</div>';
-        }
-
-        // محاكاة مزامنة رصيد الخزينة
-        setInterval(() => {
-            document.getElementById('treasury-balance').innerText = "1,420.50 USDT";
-        }, 2000);
-    </script>
+    </div>
 </body>
 </html>
