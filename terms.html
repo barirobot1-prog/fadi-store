@@ -1,95 +1,20 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الشروط والأحكام السياسية وقواعد الاستخدام الآمن | مجلس القيادة التنفيذي 24/7</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: { 50: '#f0fdf4', 500: '#22c55e', 600: '#16a34a', 900: '#14532d' },
-                        dark: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشروط والأحكام والخصوصية — Fadi Digital Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>*{font-family:'Cairo',sans-serif}</style>
 </head>
-<body class="bg-dark-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between">
-
-    <!-- Top Navigation -->
-    <header class="bg-dark-900 border-b border-slate-800 h-16 flex items-center justify-between px-6">
-        <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white">
-                <i class="fa-solid fa-scale-balanced text-sm"></i>
-            </div>
-            <span class="font-bold text-white text-sm sm:text-base">الدائرة القانونية | المستشار سامر</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <a href="index.html" class="text-xs text-slate-400 hover:text-white bg-slate-800 px-3 py-1.5 rounded-lg transition">الرئيسية</a>
-            <a href="app.html" class="text-xs text-slate-400 hover:text-white bg-slate-800 px-3 py-1.5 rounded-lg transition">لوحة القيادة</a>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="max-w-4xl mx-auto w-full p-6 sm:p-10 flex-grow space-y-8">
-        
-        <div class="border-b border-slate-800 pb-6">
-            <div class="flex items-center gap-2 text-brand-500 text-xs font-mono mb-2">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>وثيقة قانونية معتمدة — الإصدار 3.0</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">الشروط والأحكام وسياسة الاستخدام الآمن</h1>
-            <p class="text-slate-400 text-sm mt-2">آخر تحديث: أكتوبر 2024 | إشراف: المستشار سامر (المحامي القانوني ومستشار الامتثال)</p>
-        </div>
-
-        <section class="space-y-4 text-slate-300 text-sm leading-relaxed bg-dark-900 border border-slate-800 p-6 rounded-2xl">
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-brand-500"></i> 1. النطاق الأخلاقي وبرامج الكشف عن الثغرات (VDP)
-            </h2>
-            <p>
-                تم تصميم ونشر أدوات الاستطلاع واكتشاف الثغرات الأمنية (مثل فحص BOLA والـ Endpoints) حصرياً لأغراض <strong>الاختراق الأخلاقي والإفصاح المسؤول (Responsible Disclosure)</strong> ضمن برامج Bug Bounty المعتمدة رسمياً والمفتوحة قانونياً للجمهور. يُحظر تماماً استهداف أي أنظمة أو شبكات أو قواعد بيانات دون إذن خطي صريح أو عقد اختبار اختراق نافذ.
-            </p>
-        </section>
-
-        <section class="space-y-4 text-slate-300 text-sm leading-relaxed bg-dark-900 border border-slate-800 p-6 rounded-2xl">
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-triangle-exclamation text-brand-500"></i> 2. إخلاء المسؤولية القانونية
-            </h2>
-            <p>
-                القائد فادي ومجلس القيادة التنفيذي 24/7 لا يتحملون أي مسؤولية قانونية أو جنائية عن سوء استخدام الأدوات البرمجية المقدمة في هذه المنظومة خارج نطاق القانون أو ضد أهداف غير مصرح لها. المستخدم والمطور يتحملان المسؤولية الكاملة عن الالتزام بالقوانين المحلية والدولية المنظمة لأمن المعلومات وحماية البيانات.
-            </p>
-        </section>
-
-        <section class="space-y-4 text-slate-300 text-sm leading-relaxed bg-dark-900 border border-slate-800 p-6 rounded-2xl">
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-wallet text-brand-500"></i> 3. المعاملات المالية وعمليات الدفع المباشر (Web3/USDT)
-            </h2>
-            <p>
-                جميع العوائد المالية ومكافآت Bug Bounty المحصولة عبر بروتوكولات الدفع المباشر (مثل USDT على شبكات TRC20/ERC20 ومحفظة Web3 العامة: <code>0xD101bAC8e2Dcb9E96cDbEd7B3b0e600F90Fbc5D5</code>) تخضع لتقدير المنصات المانحة وسياسات الضرائب المعمول بها في نطاق التشغيل.
-            </p>
-        </section>
-
-        <section class="space-y-4 text-slate-300 text-sm leading-relaxed bg-dark-900 border border-slate-800 p-6 rounded-2xl">
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-lock text-brand-500"></i> 4. سرية وحماية البيانات (Privacy Compliance)
-            </h2>
-            <p>
-                تلتزم المنظومة بعدم الاحت
-فاظ بأي بيانات حساسة (PII) أو كلمات مرور أو رموز وصول يتم رصدها أثناء عمليات الفحص، ويتم تشفير كافة قنوات الاتصال والـ Webhooks باستخدام معيار التوقيع الرقمي (HMAC-SHA256) لضمان النزاهة والسرية المطلقة.
-            </p>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-dark-900 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-        <p>© 2024 مجلس القيادة التنفيذي 24/7. جميع الحقوق محفوظة. | إشراف قانوني: المستشار سامر.</p>
-    </footer>
-
+<body class="bg-[#060a14] text-slate-200 min-h-screen p-6">
+  <div class="max-w-3xl mx-auto p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 text-sm leading-relaxed">
+    <h1 class="text-xl font-black text-amber-300">⚖️ الشروط والأحكام وسياسة الخصوصية — Fadi Digital Studio</h1>
+    <p>1. <strong>طبيعة المنتجات:</strong> جميع الأدوات والخدمات رقمية وتُسلّم إلكترونياً. الأداة المجانية تعمل محلياً داخل متصفح المستخدم دون جمع أو بيع بياناته الشخصية.</p>
+    <p>2. <strong>المدفوعات الرقمية (USDT):</strong> المدفوعات بالعملات الرقمية على الشبكة (BEP20 / Polygon / TRC20) نهائية بعد التأكيد على البلوكشين؛ يُرجى التأكد من الشبكة والعنوان قبل الإرسال.</p>
+    <p>3. <strong>الضمان والدعم:</strong> نلتزم بتسليم الخدمات البرمجية المتفق عليها خلال 24–48 ساعة وتقديم دعم فني لإصلاح أي خلل برمجي.</p>
+    <a href="index.html" class="inline-block mt-4 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">← العودة للمتجر</a>
+  </div>
 </body>
 </html>
