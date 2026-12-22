@@ -3,115 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fadi Digital Studio — تسليم آلي فوري</title>
-  <style>
-    :root { --bg:#0b1120; --card:#111b2e; --border:#1f2e4a; --text:#f1f5f9; --muted:#94a3b8; --gold:#f59e0b; --green:#10b981; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.7; padding:16px; }
-    .wrap { max-width:680px; margin:0 auto; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0 22px; flex-wrap:wrap; }
-    .brand { font-weight:800; font-size:1.15rem; color:var(--gold); }
-    .nav { display:flex; gap:8px; }
-    .btn { display:inline-block; text-decoration:none; font-weight:700; border-radius:12px; padding:12px 18px; text-align:center; cursor:pointer; border:none; font-size:0.95rem; }
-    .btn-sm { padding:8px 12px; font-size:0.82rem; border-radius:10px; }
-    .btn-green { background:var(--green); color:#052e16; }
-    .btn-gold { background:var(--gold); color:#1e1300; }
-    .btn-dark { background:#1e293b; color:var(--text); border:1px solid var(--border); }
-    .hero { text-align:center; padding:18px 8px 26px; }
-    .badge { display:inline-block; background:rgba(16,185,129,.12); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); padding:6px 14px; border-radius:999px; font-size:.82rem; margin-bottom:14px; }
-    h1 { font-size:1.75rem; line-height:1.4; margin-bottom:12px; }
-    .sub { color:var(--muted); font-size:.98rem; margin-bottom:20px; }
-    .cta-stack { display:flex; flex-direction:column; gap:10px; max-width:340px; margin:0 auto; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:16px; }
-    .card h2 { font-size:1.12rem; margin-bottom:8px; }
-    .card p, .card li { color:var(--muted); font-size:.92rem; }
-    .list { list-style:none; margin:12px 0 16px; display:flex; flex-direction:column; gap:8px; }
-    .list li { background:#0d1526; border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text); }
-    .wallet-box { background:#0d1526; border:1px dashed var(--gold); border-radius:12px; padding:12px; margin-top:12px; font-size:.82rem; word-break:break-all; color:#fde68a; }
-    .steps { display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
-    .step { background:#0d1526; border-radius:10px; padding:10px 12px; font-size:.88rem; color:var(--muted); }
-    .step b { color:var(--text); }
-    .share { text-align:center; }
-    .share-row { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px; }
-    footer { text-align:center; color:var(--muted); font-size:.8rem; padding:18px 0 10px; border-top:1px solid var(--border); margin-top:12px; }
-    footer a { color:var(--gold); text-decoration:none; margin:0 6px; }
-    #copied { display:none; color:#6ee7b7; font-size:.8rem; margin-top:6px; }
-  </style>
+  <title>Fadi Digital Studio — أدوات ذكية وخدمات برمجة سريعة</title>
+  <meta name="description" content="أداة فواتير وأرباح مجانية تعمل فوراً + خدمات تصميم صفحات هبوط وأدوات ويب خلال 24 ساعة بدفع USDT فوري." />
+  <meta property="og:title" content="Fadi Digital Studio — أدوات ويب ذكية وخدمات فورية" />
+  <meta property="og:description" content="جرّب الأداة مجاناً أو اطلب موقعك/أداتك الخاصة خلال 24 ساعة." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>*{font-family:'Cairo',sans-serif}</style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand">Fadi Digital Studio</div>
-      <div class="nav">
-        <a class="btn btn-sm btn-dark" href="smart_tool.html">الأداة المجانية</a>
-        <a class="btn btn-sm btn-gold" href="https://t.me/fadi_autostore_bot">شراء آلي (5 USDT)</a>
-      </div>
-    </header>
-
-    <section class="hero">
-      <div class="badge">دفع USDT (BEP20) • تحقق وتسليم آلي فوري</div>
-      <h1>حزمة أدوات الذكاء الاصطناعي والأتمتة بتسليم آلي فوري</h1>
-      <p class="sub">جرّب أداة الفواتير المجانية مباشرة من المتصفح، أو احصل على الحزمة الرقمية الكاملة (3 أدوات في ملف ZIP واحد) بسعر <strong>5.0 USDT</strong> عبر بوت التسليم الآلي.</p>
-      <div class="cta-stack">
-        <a class="btn btn-green" href="smart_tool.html">جرّب الأداة المجانية الآن</a>
-        <a class="btn btn-gold" href="https://t.me/fadi_autostore_bot">احصل على الحزمة الآن — 5.0 USDT</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>1. أداة الفواتير وحساب الأرباح (مجانية)</h2>
-      <p>تعمل مباشرة على الهاتف والكمبيوتر بدون إنترنت أو تسجيل، مع حفظ تلقائي وطباعة PDF وحساب صافي الربح.</p>
-      <div style="margin-top:12px;">
-        <a class="btn btn-sm btn-dark" href="smart_tool.html">فتح الأداة المجانية ←</a>
+<body class="bg-[#060a14] text-slate-100 min-h-screen">
+  <header class="max-w-5xl mx-auto px-4 py-5 flex items-center justify-between border-b border-slate-800">
+    <div class="font-black text-lg text-amber-400">👑 Fadi Digital Studio</div>
+    <div class="flex items-center gap-2 text-xs font-bold">
+      <a href="app.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200">⚡ الأداة المجانية</a>
+      <a href="checkout.html" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black">💳 شراء / طلب (15 USDT)</a>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-12 space-y-12">
+    <section class="text-center space-y-5">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold">🚀 إطلاق فوري • دفع USDT مباشر وآمن</span>
+      <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">أدوات ويب ذكية لأعمالك + تصميم صفحات هبوط احترافية خلال 24 ساعة</h1>
+      <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">ابدأ مجاناً بأداة الفواتير وحساب الأرباح الفورية، أو احصل على النسخة الكاملة / صفحة هبوط مصممة خصيصاً لمشروعك بسعر 15 USDT فقط.</p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a href="app.html" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">⚡ جرّب الأداة مجاناً الآن</a>
+        <a href="checkout.html" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm">💰 ترقية Pro / طلب خدمة (15 USDT)</a>
       </div>
     </section>
 
-    <section class="card">
-      <h2>2. الحزمة الرقمية الآلية — 5.0 USDT فقط</h2>
-      <p>يتم التحقق من الدفع وإرسال ملف <strong>product.zip</strong> تلقائياً عبر تيليغرام فور تأكيد التحويل:</p>
-      <ul class="list">
-        <li><strong>منصة أورورا الذكي (AURORA AI)</strong> — ملف HTML كامل لأتمتة العمليات التجارية.</li>
-        <li><strong>سكربت ultimate_video_agent.py</strong> — سكربت بايثون لأتمتة إنشاء الفيديوهات (تضع مفاتيحك الخاصة عند التشغيل).</li>
-        <li><strong>إضافة trending_rescue_pro</strong> — ملف PHP مضغوط جاهز للاستخدام.</li>
-      </ul>
-      <div class="steps">
-        <div class="step"><b>الخطوة 1:</b> افتح البوت الآلي وأرسل <code>/start</code> لتأكيد السعر وعنوان المحفظة.</div>
-        <div class="step"><b>الخطوة 2:</b> حوّل <b>5.0 USDT</b> عبر شبكة <b>BEP20 (BSC)</b> فقط.</div>
-        <div class="step"><b>الخطوة 3:</b> أرسل رقم العملية (TXID / Hash) داخل البوت ليصلك الملف تلقائياً.</div>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="p-6 rounded-2xl bg-slate-900/90 border border-emerald-500/35 space-y-3">
+        <div class="text-emerald-300 font-black text-lg">🧾 1. أداة الفواتير وحساب الأرباح (Web App)</div>
+        <p class="text-xs text-slate-300 leading-relaxed">تعمل فوراً على الهاتف والكمبيوتر بدون إنترنت أو تسجيل، مع حفظ تلقائي وطباعة PDF وحساب صافي الربح.</p>
+        <a href="app.html" class="inline-block px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold text-xs">فتح الأداة ←</a>
       </div>
-      <div class="wallet-box" id="walletAddr">0xD101bAC8e2Dcb9E96cDbEd7B3b0e600F90Fbc5D5</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-        <a class="btn btn-gold" style="flex:1;" href="https://t.me/fadi_autostore_bot">الشراء والاستلام الفوري عبر تيليغرام</a>
-        <button class="btn btn-dark" type="button" onclick="copyWallet()">نسخ العنوان</button>
-      </div>
-      <div id="copied">تم نسخ عنوان المحفظة (BEP20).</div>
-    </section>
-
-    <section class="card share">
-      <h2>شارك المتجر والأداة المجانية</h2>
-      <div class="share-row">
-        <a class="btn btn-sm btn-green" target="_blank" rel="noopener" href="https://wa.me/?text=%D8%A3%D8%AF%D8%A7%D8%A9%20%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%2B%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D8%A8%D8%AA%D8%B3%D9%84%D9%8A%D9%85%20%D8%A2%D9%84%D9%8A%20https%3A%2F%2Fbarirobot1-prog.github.io%2Ffadi-store%2F">واتساب</a>
-        <a class="btn btn-sm btn-dark" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Fbarirobot1-prog.github.io%2Ffadi-store%2F&text=%D8%A3%D8%AF%D8%A7%D8%A9%20%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D8%AD%D8%B2%D9%85%D8%A9%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20%D8%A8%D8%AA%D8%B3%D9%84%D9%8A%D9%85%20%D8%A2%D9%84%D9%8A">تيليغرام</a>
-        <a class="btn btn-sm btn-dark" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbarirobot1-prog.github.io%2Ffadi-store%2F&text=%D8%A3%D8%AF%D8%A7%D8%A9%20%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%2B%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20AURORA%20AI">X</a>
+      <div class="p-6 rounded-2xl bg-slate-900/90 border border-amber-500/35 space-y-3">
+        <div class="text-amber-300 font-black text-lg">⚡ 2. خدمة بناء صفحة هبوط أو أداة خاصة (24 ساعة)</div>
+        <p class="text-xs text-slate-300 leading-relaxed">نبرمج لك صفحة بيع احترافية أو أداة ويب مخصصة لمتجرك بملف واحد سريع جداً جاهز للنشر خلال يوم واحد.</p>
+        <a href="checkout.html" class="inline-block px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">اطلب الآن (15 USDT) ←</a>
       </div>
     </section>
 
-    <footer>
-      <div>© 2026 Fadi Digital Studio — تسليم آلي بالكامل</div>
-      <div style="margin-top:6px;">
-        <a href="privacy.html">الخصوصية</a>
-        <a href="terms.html">الشروط</a>
-        <a href="https://t.me/fadi_autostore_bot">بوت الدفع والتسليم</a>
+    <section class="p-5 rounded-2xl bg-gradient-to-l from-indigo-950/60 to-slate-900 border border-indigo-400/40 text-center space-y-3">
+      <div class="font-black text-indigo-200 text-sm">🔥 شارك الأداة المجانية مع أصدقائك وأصحاب المشاريع</div>
+      <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+        <a id="share-wa" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-600 text-white">مشاركة واتساب</a>
+        <a id="share-tg" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-sky-600 text-white">مشاركة تيليغرام</a>
+        <a id="share-x" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white">مشاركة على X</a>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
+  <footer class="max-w-5xl mx-auto px-4 py-6 border-t border-slate-800 text-center text-xs text-slate-400 flex flex-wrap justify-between gap-2">
+    <span>© 2026 Fadi Digital Studio — جميع الحقوق محفوظة</span>
+    <div class="flex gap-4"><a href="terms.html" class="text-cyan-300 underline">الشروط والخصوصية</a><a href="checkout.html" class="text-amber-300 underline">بوابة الدفع USDT</a></div>
+  </footer>
   <script>
-    function copyWallet() {
-      var addr = document.getElementById("walletAddr").textContent.trim();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(addr).then(function(){ document.getElementById("copied").style.display="block"; });
-      }
-    }
+    const u = encodeURIComponent(window.location.href);
+    const t = encodeURIComponent('جرّب أداة الفواتير والأرباح المجانية + تصميم صفحات هبوط خلال 24 ساعة:');
+    document.getElementById('share-wa').href = 'https://wa.me/?text=' + t + '%20' + u;
+    document.getElementById('share-tg').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
+    document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
   </script>
 </body>
 </html>
