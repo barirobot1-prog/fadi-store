@@ -1,31 +1,26 @@
-```javascript
 /**
- * Red Team Scanner: Auto-Audit for Cloudflare Workers & Payment Endpoints
- * Target: Payment Webhook Integrity & SSRF Mitigation
+ * Red Team Scanner v2.0 - BOLA & IDOR Specialist
+ * Target: Vulnerability Disclosure Programs (VDP)
  */
-const target = "https://fadi-autostore.workers.dev";
-
-async function runSecurityAudit() {
-    const payloads = {
-        ssrf: ["http://169.254.169.254/latest/meta-data/", "http://localhost:8080"],
-        xss: ["<script>alert(1)</script>", "javascript:alert(1)"],
-        injection: ["' OR 1=1 --", "'; DROP TABLE users;--"]
-    };
-
-    console.log("[*] Starting Deep Security Audit on Payment Gateway...");
-    
-    // Simulate Fuzzing Request to Webhook API
-    for (const [type, list] of Object.entries(payloads)) {
-        for (const p of list) {
-            const res = await fetch(`${target}/webhook`, {
-                method: 'POST',
-                body: JSON.stringify({ payload: p }),
-                headers: { 'Content-Type': 'application/json' }
-            });
-            if (res.status === 200) console.log(`[!] Potential Vulnerability Found: ${type} at ${p}`);
+async function scanEndpoint(baseUrl, resourceId) {
+    const target = `${baseUrl}/api/v1/user/${resourceId}`;
+    try {
+        const response = await fetch(target, {
+            method: 'GET',
+            headers: { 'Authorization': 'Bearer [AUTH_TOKEN_PLACEHOLDER]' }
+        });
+        
+        if (response.status === 200) {
+            const data = await response.json();
+            console.log(`[!] Potential IDOR Found at: ${target}`);
+            return { status: 'VULNERABLE', data: data };
         }
+    } catch (error) {
+        return { status: 'ERROR', message: error.message };
     }
 }
 
-runSecurityAudit();
-```
+// Security: Escape HTML to prevent XSS during report generation
+function escapeHtml(unsafe) {
+    return unsafe.replace(/[&<>"']/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'}[m]));
+}
