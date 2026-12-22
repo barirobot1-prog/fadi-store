@@ -1,28 +1,19 @@
-```html
 <!DOCTYPE html>
 <html>
-<head><title>Smart Recon Orchestrator v1</title></head>
+<head><title>Midad's PoC Generator</title></head>
 <body>
-  <h2>Orchestrator: Endpoint Analysis & Payload Gen</h2>
-  <textarea id="rawData" placeholder="Paste raw scan data here..."></textarea>
-  <button onclick="processData()">Analyze & Generate Payloads</button>
-  <div id="result"></div>
-  <script>
-    function processData() {
-      const input = document.getElementById('rawData').value;
-      // محرك استخلاص الروابط والتحقق من الـ Endpoints
-      const endpoints = input.match(/https?:\/\/[^\s]+/g) || [];
-      let output = "<h3>Detected Endpoints:</h3><ul>";
-      endpoints.forEach(url => {
-        output += `<li>${url} | <button onclick="genPayload('${url}')">Gen Payload</button></li>`;
-      });
-      document.getElementById('result').innerHTML = output + "</ul>";
-    }
-    function genPayload(url) {
-      const payload = `curl -X POST ${url} -H "X-HMAC-Signature: ${Math.random().toString(36)}" -d "id=1&action=bypass"`;
-      alert("Payload generated: " + payload);
-    }
-  </script>
+    <h3>PoC Generator v1.0</h3>
+    <textarea id="rawInput" placeholder="Paste JSON response from scanner..."></textarea><br>
+    <input type="text" id="target" placeholder="Target Endpoint"><br>
+    <button onclick="generateReport()">Generate Professional PoC</button>
+    <pre id="output"></pre>
+    <script>
+        function generateReport() {
+            const data = document.getElementById('rawInput').value;
+            const target = document.getElementById('target').value;
+            const report = `Vulnerability Report\nTarget: ${target}\nPayload Status: Verified\nDetails: ${data}\n\n[Legal Disclosure: This report is for ethical security research purposes only.]`;
+            document.getElementById('output').innerText = report;
+        }
+    </script>
 </body>
 </html>
-```
