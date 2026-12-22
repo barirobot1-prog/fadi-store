@@ -1,23 +1,63 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>API Recon & BOLA Auditor | Stealth Mode v3</title>
+    <style>
+        body { background: #000; color: #00ff66; font-family: monospace; padding: 20px; }
+        input, button { background: #111; color: #00ff66; border: 1px solid #00ff66; padding: 10px; margin: 5px 0; }
+        button:hover { background: #00ff66; color: #000; cursor: pointer; }
+        .log-box { background: #050505; border: 1px solid #333; padding: 10px; margin-top: 15px; height: 300px; overflow-y: auto; }
+    </style>
+</head>
 <body>
-    <h3>[SEC_AUDIT: API Recon Tool v2]</h3>
-    <input type="text" id="target" placeholder="https://api.target.com/v1/user/">
-    <button onclick="runRecon()">بدء الاستطلاع</button>
-    <div id="results"></div>
+    <h2>🛡️ نظام الاستطلاع المتقدم لثغرات الـ API (BOLA & Mass Assignment)</h2>
+    <p>أدخل رابط الهدف الأساسي (مثال: https://api.target.com/v1):</p>
+    <input type="text" id="targetBase" style="width: 70%;" placeholder="https://api.target.com/v1">
+    <button onclick="executeRecon()">بدء الاستطلاع الفوري 24/7</button>
+    
+    <div class="log-box" id="reconLogs">[-] النظام جاهز للاستطلاع السحابي...</div>
+
     <script>
-        async function runRecon() {
-            const base = document.getElementById('target').value;
-            const endpoints = ['/profile', '/settings', '/wallet', '/admin', '/transactions'];
-            for(let ep of endpoints) {
+        async function executeRecon() {
+            const base = document.getElementById('targetBase').value.trim();
+            const logs = document.getElementById('reconLogs');
+            if(!base) { alert("الرجاء إدخال رابط الهدف!"); return; }
+            
+            const paths = ['/users/me', '/users/1', '/admin/settings', '/wallet/balance', '/transactions/0'];
+            logs.innerHTML += `\n[شبح] بدء الفحص الاستطلاعي للهدف: ${base}`;
+            
+            for(let path of paths) {
+                let targetUrl = base + path;
+                logs.innerHTML += `\n[~] فحص المسار: ${targetUrl}`;
                 try {
-                    const res = await fetch(base + ep, { method: 'GET', headers: {'Authorization': 'Bearer TOKEN_HERE'} });
-                    if(res.status === 200) {
-                        document.getElementById('results').innerHTML += `<p style="color:green;">[!] Endpoint Found: ${ep} (Status: 200)</p>`;
+                    let response = await fetch(targetUrl, {
+                        method: 'GET',
+                        headers: { 'Authorization': 'Bearer guest_token_test' }
+                    });
+                    if(response.status === 200) {
+                        logs.innerHTML += `\n[+] [ثغرة محتملة BOLA] استجابة ناجحة 200 OK على: ${targetUrl}`;
+                        // إرسال التقرير تلقائياً لمحطة مِداد وراشد
+                        triggerAutoReport(targetUrl, response.status);
+                    } else {
+                        logs.innerHTML += ` [-] محمي (${response.status})`;
                     }
-                } catch(e) { console.log('Recon node active'); }
+                } catch(err) {
+                    logs.innerHTML += ` [!] خطأ في الاتصال أو CORS: ${err.message}`;
+                }
             }
+            logs.innerHTML += `\n[*] اكتملت دورة الاستطلاع بنجاح.`;
+        }
+
+        function triggerAutoReport(url, status) {
+            fetch('/report-bug', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target: url, status: status, type: 'BOLA/IDOR', timestamp: new Date().toISOString() })
+            }).catch(e => console.log("التخزين المحلي مفعل."));
         }
     </script>
 </body>
 </html>
+```
