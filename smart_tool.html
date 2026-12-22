@@ -1,127 +1,28 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة القيادة العالمية للسيولة والصفقات - 24/7 Executive Council</title>
     <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white p-6">
+    <div class="max-w-4xl mx-auto bg-slate-900 p-8 rounded-2xl border border-slate-700">
+        <h2 class="text-2xl font-bold mb-6 text-amber-500">مركز التنسيق التلقائي 24/7</h2>
+        <div id="recon-dashboard" class="space-y-4">
+            <div class="p-4 bg-slate-800 rounded-lg border border-slate-700 flex justify-between">
+                <span>حالة صيد الثغرات (Immunefi):</span>
+                <span id="status" class="text-emerald-400 font-mono animate-pulse">جاري المسح...</span>
+            </div>
+            <button onclick="generatePaymentLink()" class="w-full py-3 bg-amber-600 hover:bg-amber-500 rounded-xl font-bold transition">توليد رابط دفع فوري للثغرة المكتشفة</button>
+        </div>
+        <div id="payment-output" class="mt-6 p-4 bg-black rounded-lg font-mono text-xs text-green-500 overflow-x-auto"></div>
+    </div>
+
     <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        cyber: { 900: '#0b0f19', 800: '#111827', 700: '#1f2937', 600: '#374151', accent: '#10b981', glow: '#34d399' }
-                    }
-                }
-            }
+        function generatePaymentLink() {
+            const wallet = "0x196aaE629E418a3860cd9117c6e02f027B4b21C3";
+            const output = document.getElementById('payment-output');
+            output.innerText = `رابط الدفع المولد: https://pay.crypto.com/send?to=${wallet}&amount=auto&ref=bug_bounty_exploit_log`;
         }
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-cyber-900 text-gray-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
-
-    <!-- Header / Navbar -->
-    <header class="border-b border-cyber-700 bg-cyber-800/80 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <div class="w-12 h-12 bg-gradient-to-tr from-emerald-600 to-teal-400 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                    <i class="fa-solid fa-shield-halved text-black text-2xl"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold tracking-wider text-white">مجلس القيادة التنفيذي <span class="text-emerald-400">24/7</span></h1>
-                    <p class="text-xs text-gray-400">لوحة القيادة العالمية والسيولة الذكية</p>
-                </div>
-            </div>
-            <div class="flex items-center space-x-4 space-x-reverse">
-                <div class="hidden md:flex flex-col text-left">
-                    <span class="text-xs text-gray-400">محفظة الخزينة العامة (USDT)</span>
-                    <span class="text-xs font-mono text-emerald-400 bg-cyber-900 px-3 py-1 rounded-lg border border-cyber-700 select-all" title="اضغط للنسخ">0x196aaE629E418a3860cd9117c6e02f027B4b21C3</span>
-                </div>
-                <a href="#checkout" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-500/30 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-bolt"></i> إيداع / شراء فوري
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-10">
-        
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div class="bg-cyber-800 border border-cyber-700 p-6 rounded-2xl shadow-xl relative overflow-hidden group hover:border-emerald-500/50 transition-all">
-                <div class="absolute -left-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <i class="fa-solid fa-wallet text-8xl text-emerald-400"></i>
-                </div>
-                <p class="text-sm font-medium text-gray-400">إجمالي الأرباح المحصلة</p>
-                <h3 class="text-3xl font-extrabold text-white mt-2">$14,850.00 <span class="text-xs text-emerald-400 font-normal">USDT</span></h3>
-                <span class="text-xs text-emerald-400 mt-3 inline-flex items-center gap-1"><i class="fa-solid fa-arrow-trend-up"></i> +18.4% هذا اليوم</span>
-            </div>
-
-            <div class="bg-cyber-800 border border-cyber-700 p-6 rounded-2xl shadow-xl relative overflow-hidden group hover:border-emerald-500/50 transition-all">
-                <div class="absolute -left-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <i class="fa-solid fa-shield-virus text-8xl text-emerald-400"></i>
-                </div>
-                <p class="text-sm font-medium text-gray-400">ثغرات Bug Bounty المكتشفة</p>
-                <h3 class="text-3xl font-extrabold text-white mt-2">42 <span class="text-xs text-emerald-400 font-normal">ثغرة حرجة</span></h3>
-                <span class="text-xs text-emerald-400 mt-3 inline-flex items-center gap-1"><i class="fa-solid fa-check-circle"></i> مؤمن بالكامل 100%</span>
-            </div>
-
-            <div class="bg-cyber-800 border border-cyber-700 p-6 rounded-2xl shadow-xl relative overflow-hidden group hover:border-emerald-500/50 transition-all">
-                <div class="absolute -left-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <i class="fa-solid fa-users text-8xl text-emerald-400"></i>
-                </div>
-                <p class="text-sm font-medium text-gray-400">العملاء والزوار النشطون</p>
-                <h3 class="text-3xl font-extrabold text-white mt-2">1,280 <span class="text-xs text-emerald-400 font-normal">نشط الآن</span></h3>
-                <span class="text-xs text-emerald-400 mt-3 inline-flex items-center gap-1"><i class="fa-solid fa-globe"></i> انتشار عالي</span>
-            </div>
-
-            <div class="bg-cyber-800 border border-cyber-700 p-6 rounded-2xl shadow-xl relative overflow-hidden group hover:border-emerald-500/50 transition-all">
-                <div class="absolute -left-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <i class="fa-solid fa-robot text-8xl text-emerald-400"></i>
-                </div>
-                <p class="text-sm font-medium text-gray-400">حالة التشغيل الذاتي 24/7</p>
-                <h3 class="text-3xl font-extrabold text-emerald-400 mt-2">متصل <span class="text-xs text-gray-400 font-normal">سحابياً</span></h3>
-                <span class="text-xs text-emerald-400 mt-3 inline-flex items-center gap-1"><i class="fa-solid fa-circle-nodes"></i> بدون توقف</span>
-            </div>
-        </div>
-
-        <!-- Checkout / Payment Section -->
-        <div id="checkout" class="bg-cyber-800 border border-cyber-700 rounded-3xl p-8 shadow-2xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div>
-                <span class="bg-emerald-500/10 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/20 inline-block mb-4">بوابة الدفع اللامركزي الفوري</span>
-                <h2 class="text-3xl font-bold text-white mb-4">احصل على النسخة الاحترافية الكاملة (Pro Suite)</h2>
-                <p class="text-gray-400 mb-6 leading-relaxed">تتضمن الحزمة أدوات الحماية السيبرانية، أدوات أتمتة الدخل Passive Income، وتحديثات تلقائية 24/7 مباشرة إلى محفظتك أو منصتك.</p>
-                <div class="space-y-3 mb-6">
-                    <div class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-emerald-400"></i> وصول كامل لجميع سكربتات شبح وعاصف وصقر.</div>
-                    <div class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-emerald-400"></i> ربط تلقائي بمحفظة USDT الحقيقية دون رسوم وسيط.</div>
-                    <div class="flex items-center gap-3 text-gray-300"><i class="fa-solid fa-check text-emerald-400"></i> دعم فني وتشغيل ذاتي مستمر 24/7.</div>
-                </div>
-            </div>
-            
-            <div class="bg-cyber-900 border border-cyber-700 p-6 rounded-2xl space-y-6 text-center">
-                <div class="flex justify-between items-center border-b border-cyber-700 pb-4">
-                    <span class="text-gray-400">سعر الترخيص الدائم:</span>
-                    <span class="text-3xl font-extrabold text-emerald-400">$99.00 <span class="text-sm font-normal text-gray-400">USDT</span></span>
-                </div>
-                <div class="bg-cyber-800 p-4 rounded-xl border border-cyber-700 text-right">
-                    <span class="text-xs text-gray-400 block mb-1">عنوان محفظة الإستلام (USDT / Web3):</span>
-                    <code class="text-xs text-emerald-400 font-mono break-all bg-cyber-900 p-2 rounded block select-all">0x196aaE629E418a3860cd9117c6e02f027B4b21C3</code>
-                </div>
-                <a href="ethereum:0x196aaE629E418a3860cd9117c6e02f027B4b21C3?value=99000000000000000" class="w-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-bold py-4 rounded-xl shadow-xl shadow-emerald-500/20 transition-all flex items-center justify-center gap-3 text-lg">
-                    <i class="fa-solid fa-wallet"></i> ادفع الآن عبر محفظة Web3 (USDT)
-                </a>
-                <p class="text-xs text-gray-500">تم التحقق من الأمان بواسطة درع صقر السيبراني والمستشار سامر.</p>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-cyber-700 bg-cyber-800 py-6 mt-12 text-center text-xs text-gray-400">
-        <p>جميع الحقوق محفوظة © مجلس القيادة التنفيذي 24/7 | نظام التشغيل السحابي الذاتي.</p>
-    </footer>
-
 </body>
 </html>
