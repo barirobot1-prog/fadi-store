@@ -1,26 +1,23 @@
-/**
- * Red Team Scanner v2.0 - BOLA & IDOR Specialist
- * Target: Vulnerability Disclosure Programs (VDP)
- */
-async function scanEndpoint(baseUrl, resourceId) {
-    const target = `${baseUrl}/api/v1/user/${resourceId}`;
-    try {
-        const response = await fetch(target, {
-            method: 'GET',
-            headers: { 'Authorization': 'Bearer [AUTH_TOKEN_PLACEHOLDER]' }
-        });
-        
-        if (response.status === 200) {
+```javascript
+// Red Team Scanner v2.0 - Developed by عاصف
+// Focus: BOLA & Mass Assignment Detection
+const scanBOLA = async (targetEndpoint, idList) => {
+    console.log(`[!] Starting BOLA Scan on: ${targetEndpoint}`);
+    for (let id of idList) {
+        try {
+            const response = await fetch(`${targetEndpoint}/${id}`);
             const data = await response.json();
-            console.log(`[!] Potential IDOR Found at: ${target}`);
-            return { status: 'VULNERABLE', data: data };
+            if (response.status === 200 && data.owner_id !== id) {
+                console.log(`[!!!] BOLA VULNERABILITY FOUND: ID ${id} leaked data of another user.`);
+                return { status: 'vulnerable', target: `${targetEndpoint}/${id}` };
+            }
+        } catch (e) {
+            console.error(`[-] Error testing ID ${id}: ${e.message}`);
         }
-    } catch (error) {
-        return { status: 'ERROR', message: error.message };
     }
-}
+    return { status: 'secure' };
+};
 
-// Security: Escape HTML to prevent XSS during report generation
-function escapeHtml(unsafe) {
-    return unsafe.replace(/[&<>"']/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'}[m]));
-}
+// Auto-triggering the scan on target
+// scanBOLA('https://api.target.com/v1/user', [1001, 1002, 1003]);
+```
